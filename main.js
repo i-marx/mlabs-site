@@ -173,7 +173,13 @@ const spec = {
   size() { this.C = fit(sc); }
 };
 $("#spec-close").addEventListener("click", () => spec.close());
-addEventListener("keydown", e => { if (e.key === "Escape" && spec.app) spec.close(); });
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && spec.app) return spec.close();
+  const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  if (typing || e.metaKey || e.ctrlKey || e.altKey || e.repeat || (e.key !== "s" && e.key !== "S")) return;
+  let i; do { i = Math.floor(Math.random() * APPS.length); } while (APPS.length > 1 && APPS[i] === spec.app);
+  spec.open(APPS[i], grid.children[i]); S.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
 const P = spec.ptr;
 function pt(e) { const b = sc.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
 sc.addEventListener("pointermove", e => {
