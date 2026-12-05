@@ -46,5 +46,14 @@ window.MLABS_APPS = [
    price:"Free, €19.99 a year or €39.99 once", toy:"invoice", tryText:"Tap a line to add it."},
   {id:"saldra", sym:"Sa", name:"Saldra", hue:96, fam:"Work", status:"soon",
    what:"Accounting, stock and invoices for small companies in Lithuania, Latvia, Estonia and Poland.",
-   price:"Monthly plan, 3 months free", toy:"balance", tryText:"Drop coins on either side."}
+   price:"Monthly plan, 3 months free", toy:"balance", tryText:"Drop coins on either side."},
+  {id:"gramcoin", sym:"Gc", name:"gramcoin.io", hue:205, fam:"Websites", web:true, status:"live",
+   what:"A plain-language guide to Gram, the coin formerly called Toncoin: what it is, how to keep it safe and where to buy it.",
+   price:"Free to read", url:"https://gramcoin.io", toy:"coin", tryText:"Flick the coin."},
+  {id:"pasistatyk", sym:"Ps", name:"pasistatyk.lt", hue:28, fam:"Websites", web:true, status:"soon",
+   what:"Build your house before you build it. Pick a plot, place a house, move the rooms, and the cost updates as you go.",
+   price:"Free to use", toy:"house", tryText:"Drag to change the house."},
+  {id:"septikai", sym:"Se", name:"septikai.lt", hue:160, fam:"Websites", web:true, status:"soon",
+   what:"Find the right wastewater system for your home: put it on your plot and see the price before you call an installer.",
+   price:"Free to use", toy:"septic", tryText:"Drag the tank around the plot."}
 ];

@@ -107,7 +107,7 @@ APPS.forEach((a, i) => {
   b.className = "el"; b.type = "button"; b.setAttribute("role", "listitem");
   b.style.setProperty("--h", a.hue); b.style.setProperty("--s", (a.sat ?? 62) + "%");
   b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "specimen");
-  const st = { live: "On Google Play", test: "In testing", soon: "Coming soon" }[a.status];
+  const st = a.web ? (a.status === "live" ? "Live website" : "Website, coming soon") : { live: "On Google Play", test: "In testing", soon: "Coming soon" }[a.status];
   b.setAttribute("aria-label", `${a.name}, ${st}`);
   b.innerHTML = `<span class="el-glow"></span><span class="el-num">${i + 1}</span><span class="el-state ${a.status}"></span><span class="el-sym">${a.sym}</span><span class="el-name">${a.name}</span>`;
   b.addEventListener("click", () => spec.app === a ? spec.close() : spec.open(a, b));
@@ -138,9 +138,9 @@ const spec = {
     $("#spec-name").textContent = a.name;
     $("#spec-what").textContent = a.what;
     $("#spec-try").textContent = a.tryText;
-    const st = { live: "On Google Play", test: "In closed testing, coming to Google Play", soon: "Being built, coming to Google Play" }[a.status];
-    $("#spec-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${st}</dd><dt>Ads</dt><dd>None</dd>`;
-    $("#spec-cta").innerHTML = a.play ? `<a class="btn" href="${a.play}" target="_blank" rel="noopener">Get it on Google Play</a>`
+    const st = a.web ? (a.status === "live" ? "Live" : "Being built, not public yet") : { live: "On Google Play", test: "In closed testing, coming to Google Play", soon: "Being built, coming to Google Play" }[a.status];
+    $("#spec-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${st}</dd>${a.web ? "" : "<dt>Ads</dt><dd>None</dd>"}`;
+    $("#spec-cta").innerHTML = a.url ? `<a class="btn" href="${a.url}" target="_blank" rel="noopener">Visit ${a.name}</a>` : a.web ? `<span class="note">Not public yet. Want an early look? Write to <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name)}">hello@mlabs.lt</a>.</span>` : a.play ? `<a class="btn" href="${a.play}" target="_blank" rel="noopener">Get it on Google Play</a>`
       : `<span class="note">Want to try it first? Write to <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name + " tester")}">hello@mlabs.lt</a>.</span>`;
     sin.hidden = !a.input; sin.value = ""; if (a.input) sin.placeholder = a.input;
     cancelAnimationFrame(this.raf);
@@ -193,6 +193,78 @@ function click(hi) {
 }
 
 const TOYS = {
+  coin(a) {
+    let ang = 0, spin = 0, drag = null, flips = 0;
+    return {
+      down(x) { drag = x; }, up() { if (Math.abs(spin) < .05) spin = .5; drag = null; },
+      move(x) { if (drag !== null) { spin = (x - drag) * .02; drag = x; } },
+      draw() {
+        const { c, w, h } = clear(), cx = w / 2, cy = h / 2 + 6, R = Math.min(w, h) * .3;
+        ang += spin; spin *= .985;
+        const sx = Math.cos(ang), face = Math.cos(ang) >= 0;
+        const g = c.createRadialGradient(cx - R * .3 * sx, cy - R * .3, R * .1, cx, cy, R);
+        g.addColorStop(0, col(a, face ? 72 : 60)); g.addColorStop(1, col(a, face ? 38 : 28));
+        c.save(); c.translate(cx, cy); c.scale(Math.max(.04, Math.abs(sx)), 1);
+        c.fillStyle = g; c.beginPath(); c.arc(0, 0, R, 0, 7); c.fill();
+        c.strokeStyle = col(a, 85, .6); c.lineWidth = 3; c.beginPath(); c.arc(0, 0, R * .86, 0, 7); c.stroke();
+        txt(c, face ? "Gram" : "TON", 0, 2, R * .42, "#04121c", 760);
+        c.restore();
+        // the edge
+        c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(cx, cy + R + 22, R * .8, 8, 0, 0, 7); c.fill();
+        txt(c, Math.abs(spin) > .02 ? "" : (face ? "Gram: the new name of Toncoin" : "Toncoin: the old name"), cx, h - 20, 13, ink(.6));
+      }
+    };
+  },
+  house(a) {
+    let wd = 10, dp = 8, fl = 1, drag = null, base = null;
+    return {
+      down(x, y) { drag = [x, y]; base = [wd, dp]; const { h } = ctx(); if (y > h - 46) fl = fl === 1 ? 2 : 1; },
+      up() { drag = null; },
+      move(x, y) { if (drag) { wd = Math.max(6, Math.min(18, base[0] + (x - drag[0]) / 12)); dp = Math.max(6, Math.min(14, base[1] - (y - drag[1]) / 12)); } },
+      draw(t) {
+        const { c, w, h } = clear(), cx = w / 2, cy = h * .66, u = Math.min(w, h) / 34;
+        const iso = (x, y, z) => [cx + (x - y) * u * .87, cy + (x + y) * u * .5 - z * u];
+        const W = wd, D = dp, Hh = 3 * fl, poly = (pts, f, s) => { c.beginPath(); pts.forEach((p, i) => { const [X, Y] = iso(...p); i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.closePath(); if (f) { c.fillStyle = f; c.fill(); } if (s) { c.strokeStyle = s; c.stroke(); } };
+        const ox = -W / 2, oy = -D / 2;
+        poly([[ox - 4, oy - 4, 0], [ox + W + 4, oy - 4, 0], [ox + W + 4, oy + D + 4, 0], [ox - 4, oy + D + 4, 0]], col(a, 12), col(a, 30));
+        poly([[ox, oy + D, 0], [ox + W, oy + D, 0], [ox + W, oy + D, Hh], [ox, oy + D, Hh]], col(a, 52), null);
+        poly([[ox + W, oy, 0], [ox + W, oy + D, 0], [ox + W, oy + D, Hh], [ox + W, oy, Hh]], col(a, 40), null);
+        poly([[ox, oy + D, Hh], [ox + W, oy + D, Hh], [ox + W, oy + D / 2, Hh + 3], [ox, oy + D / 2, Hh + 3]], col(a, 30), null);
+        poly([[ox, oy, Hh], [ox + W, oy, Hh], [ox + W, oy + D / 2, Hh + 3], [ox, oy + D / 2, Hh + 3]], col(a, 22), null);
+        poly([[ox + W, oy, Hh], [ox + W, oy + D, Hh], [ox + W, oy + D / 2, Hh + 3]], col(a, 46), null);
+        for (let f = 0; f < fl; f++) for (let i = 1; i < W / 3; i++) { const z = f * 3 + 1; poly([[ox + i * 3 - .6, oy + D, z], [ox + i * 3 + .6, oy + D, z], [ox + i * 3 + .6, oy + D, z + 1.2], [ox + i * 3 - .6, oy + D, z + 1.2]], "rgba(255,240,200,.75)", null); }
+        const area = W * D * fl;
+        txt(c, `${W.toFixed(1)} x ${D.toFixed(1)} m, ${fl === 1 ? "one storey" : "two storeys"}`, 18, 58, 14, ink(.75), 500, "left");
+        txt(c, `${Math.round(area)} m²`, 18, 88, 30, col(a, 70), 740, "left");
+        txt(c, fl === 1 ? "Tap here for a second storey" : "Tap here for one storey", w / 2, h - 22, 12, ink(.5));
+      }
+    };
+  },
+  septic(a) {
+    let tx = .7, ty = .7, drag = false;
+    return {
+      down(x, y) { const { w, h } = ctx(); if (Math.hypot(x - tx * w, y - ty * h) < 40) drag = true; },
+      up() { drag = false; },
+      move(x, y) { if (drag) { const { w, h } = ctx(); tx = Math.min(.92, Math.max(.08, x / w)); ty = Math.min(.9, Math.max(.12, y / h)); } },
+      draw() {
+        const { c, w, h } = clear(), m = Math.min(w, h) / 30;
+        c.fillStyle = "hsl(110 25% 10%)"; c.fillRect(10, 10, w - 20, h - 20);
+        c.strokeStyle = ink(.25); c.setLineDash([5, 5]); c.strokeRect(10, 10, w - 20, h - 20); c.setLineDash([]);
+        const hx = w * .3, hy = h * .38, hw = m * 9, hh = m * 7;
+        c.fillStyle = ink(.85); c.fillRect(hx - hw / 2, hy - hh / 2, hw, hh); txt(c, "House", hx, hy, 12, "#000", 600);
+        const wx = w * .82, wy = h * .22; c.strokeStyle = "hsl(200 70% 65%)"; c.lineWidth = 2; c.beginPath(); c.arc(wx, wy, m * .9, 0, 7); c.stroke(); txt(c, "Well", wx, wy - m * 2, 11, "hsl(200 70% 75%)");
+        const X = tx * w, Y = ty * h;
+        const dH = Math.max(0, Math.hypot(Math.max(Math.abs(X - hx) - hw / 2, 0), Math.max(Math.abs(Y - hy) - hh / 2, 0))) / m, dW = Math.hypot(X - wx, Y - wy) / m;
+        c.strokeStyle = ink(.35); c.lineWidth = 1; c.setLineDash([3, 4]);
+        c.beginPath(); c.moveTo(X, Y); c.lineTo(Math.min(Math.max(X, hx - hw / 2), hx + hw / 2), Math.min(Math.max(Y, hy - hh / 2), hy + hh / 2)); c.stroke();
+        c.beginPath(); c.moveTo(X, Y); c.lineTo(wx, wy); c.stroke(); c.setLineDash([]);
+        c.fillStyle = col(a, drag ? 70 : 55); c.beginPath(); c.arc(X, Y, m * 1.4, 0, 7); c.fill();
+        c.strokeStyle = col(a, 85); c.lineWidth = 2; c.stroke();
+        txt(c, `${dH.toFixed(1)} m to the house`, 22, h - 48, 13, ink(.8), 500, "left");
+        txt(c, `${dW.toFixed(1)} m to the well`, 22, h - 28, 13, "hsl(200 70% 75%)", 500, "left");
+      }
+    };
+  },
   globe(a) {
     // dotted earth from a coarse land mask (lat bands, lon ranges)
     const land = [[70,[-160,-60],[-45,-20],[10,180]],[60,[-165,-55],[-10,180]],[50,[-130,-55],[-10,140]],[40,[-125,-70],[-10,45],[50,140]],[30,[-115,-80],[-15,35],[40,120]],[20,[-105,-75],[-17,55],[70,110]],[10,[-85,-60],[-15,50],[75,125]],[0,[-80,-35],[9,42],[95,135]],[-10,[-78,-35],[12,40],[115,150]],[-20,[-70,-40],[13,35],[115,150]],[-30,[-72,-50],[17,30],[115,153]],[-40,[-73,-62],[145,148],[172,176]]];
