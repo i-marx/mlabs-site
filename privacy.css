@@ -1,0 +1,19 @@
+:root{--paper:#f4f4f1;--mute:#8b8b86;--line:#2a2a28}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--paper);font:17px/1.65 "Bricolage Grotesque",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:hsl(var(--h) 65% 72%)}
+:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.pp-top{padding:1.4rem 6vw}
+.pp-home{color:var(--paper);text-decoration:none;font-weight:780;font-stretch:80%;letter-spacing:-.03em;font-size:1.4rem}
+.pp-home span{color:hsl(var(--h) 65% 65%)}
+.pp{max-width:42rem;margin:0 auto;padding:2rem 6vw 4rem}
+.pp-app{margin:0;color:hsl(var(--h) 60% 72%);font-size:.95rem}
+.pp h1{margin:.3rem 0 .4rem;font-size:clamp(2.2rem,1.6rem + 3vw,3.6rem);font-weight:760;font-stretch:80%;letter-spacing:-.035em;line-height:1}
+.pp-date{margin:0 0 2rem;color:var(--mute);font-size:.95rem}
+.pp-sum{list-style:none;margin:0 0 2.4rem;padding:1.2rem 1.4rem;border:1px solid hsl(var(--h) 50% 35%);border-radius:6px;background:hsl(var(--h) 40% 6%)}
+.pp-sum li{padding-left:1.4rem;position:relative;margin:.3rem 0}
+.pp-sum li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:hsl(var(--h) 65% 65%)}
+.pp section{border-top:1px solid var(--line);padding:1.3rem 0}
+.pp h2{margin:0 0 .4rem;font-size:1.2rem;font-weight:650;line-height:1.3}
+.pp p{margin:.5rem 0;color:#d8d8d3}
+.pp-foot{border-top:1px solid var(--line);padding:2rem 6vw;color:var(--mute);font-size:.9rem}

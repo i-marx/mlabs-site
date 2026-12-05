@@ -1,0 +1,478 @@
+(() => {
+const APPS = window.MLABS_APPS;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DPR = Math.min(devicePixelRatio || 1, 2);
+const $ = s => document.querySelector(s);
+
+function fit(cv) {
+  const r = cv.getBoundingClientRect();
+  cv.width = Math.round(r.width * DPR); cv.height = Math.round(r.height * DPR);
+  const c = cv.getContext("2d"); c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  return { c, w: r.width, h: r.height };
+}
+
+/* ---------- hero: ripples from the dot ---------- */
+const hero = $(".hero"), rc = $("#ripple"), dot = $("#dot");
+let H = fit(rc), sources = [], heroOn = true, t0 = performance.now();
+function dotPos() {
+  const a = dot.getBoundingClientRect(), b = rc.getBoundingClientRect();
+  return { x: a.left - b.left + a.width * .5, y: a.top - b.top + a.height * .78 };
+}
+function addSource(x, y, hue) { sources.push({ x, y, born: performance.now(), hue }); if (sources.length > 14) sources.shift(); }
+hero.addEventListener("pointerdown", e => {
+  const b = rc.getBoundingClientRect();
+  addSource(e.clientX - b.left, e.clientY - b.top, APPS[Math.floor(Math.random() * APPS.length)].hue);
+  $("#hint").classList.add("gone");
+});
+addEventListener("resize", () => { H = fit(rc); if (spec.app) spec.size(); });
+new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; if (heroOn) requestAnimationFrame(drawHero); }).observe(hero);
+
+function drawHero(now) {
+  const { c, w, h } = H; c.clearRect(0, 0, w, h);
+  const d = dotPos(), t = Math.max(0, now - t0) / 1000;
+  // the dot's own steady rings
+  const gap = 46, maxR = Math.hypot(w, h);
+  c.lineWidth = 1;
+  for (let r = (t * 22) % gap; r < maxR; r += gap) {
+    const a = Math.max(0, .22 * (1 - r / (maxR * .7)));
+    if (a <= 0) break;
+    c.strokeStyle = `rgba(244,244,241,${a})`;
+    c.beginPath(); c.arc(d.x, d.y, r, 0, 7); c.stroke();
+  }
+  // tapped ripples, in app colours, interfering with the dot's rings
+  sources = sources.filter(s => now - s.born < 6000);
+  for (const s of sources) {
+    const age = Math.max(0, now - s.born) / 1000;
+    for (let k = 0; k < 5; k++) {
+      const r = age * 170 - k * 26; if (r <= 0) continue;
+      const a = Math.max(0, .55 * (1 - age / 6) * (1 - k / 5));
+      c.strokeStyle = `hsla(${s.hue},75%,62%,${a})`; c.lineWidth = 1.5;
+      c.beginPath(); c.arc(s.x, s.y, r, 0, 7); c.stroke();
+    }
+  }
+  if (heroOn && !reduce) requestAnimationFrame(drawHero);
+}
+requestAnimationFrame(drawHero);
+// one welcome ripple from the dot
+setTimeout(() => { const d = dotPos(); addSource(d.x, d.y, 212); if (reduce) drawHero(performance.now()); }, 500);
+
+/* ---------- the table ---------- */
+const grid = $("#elements");
+APPS.forEach((a, i) => {
+  const b = document.createElement("button");
+  b.className = "el"; b.type = "button"; b.setAttribute("role", "listitem");
+  b.style.setProperty("--h", a.hue); b.style.setProperty("--s", (a.sat ?? 62) + "%");
+  b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "specimen");
+  const st = { live: "On Google Play", test: "In testing", soon: "Coming soon" }[a.status];
+  b.setAttribute("aria-label", `${a.name}, ${st}`);
+  b.innerHTML = `<span class="el-glow"></span><span class="el-num">${i + 1}</span><span class="el-state ${a.status}"></span><span class="el-sym">${a.sym}</span><span class="el-name">${a.name}</span>`;
+  b.addEventListener("click", () => spec.app === a ? spec.close() : spec.open(a, b));
+  grid.append(b);
+});
+const key = document.createElement("ul");
+key.className = "state-key";
+key.innerHTML = `<li><span class="live"></span>On Google Play</li><li><span></span>In testing</li><li><span class="soon"></span>Coming soon</li>`;
+grid.after(key);
+
+// privacy links in the footer
+const pl = $("#privacy-links");
+APPS.filter(a => ["siderel", "aerivo", "docra", "billeva"].includes(a.id)).forEach(a => {
+  const li = document.createElement("li");
+  li.innerHTML = `<a href="${a.id}/privacy/">${a.name}</a>`; pl.append(li);
+});
+
+/* ---------- specimen panel ---------- */
+const S = $("#specimen"), sc = $("#spec-canvas"), sin = $("#spec-input");
+const spec = {
+  app: null, btn: null, toy: null, raf: 0, ptr: { x: -1, y: -1, down: false, vx: 0, vy: 0, t: 0 },
+  open(a, btn) {
+    if (this.btn) this.btn.setAttribute("aria-expanded", "false");
+    this.app = a; this.btn = btn; btn.setAttribute("aria-expanded", "true");
+    S.hidden = false; S.style.setProperty("--h", a.hue); S.style.setProperty("--s", (a.sat ?? 62) + "%");
+    S.style.animation = "none"; S.offsetHeight; S.style.animation = "";
+    $("#spec-symbol").textContent = `${APPS.indexOf(a) + 1}  ${a.sym}  ${a.fam}`;
+    $("#spec-name").textContent = a.name;
+    $("#spec-what").textContent = a.what;
+    $("#spec-try").textContent = a.tryText;
+    const st = { live: "On Google Play", test: "In closed testing, coming to Google Play", soon: "Being built, coming to Google Play" }[a.status];
+    $("#spec-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${st}</dd><dt>Ads</dt><dd>None</dd>`;
+    $("#spec-cta").innerHTML = a.play ? `<a class="btn" href="${a.play}" target="_blank" rel="noopener">Get it on Google Play</a>`
+      : `<span class="note">Want to try it first? Write to <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name + " tester")}">hello@mlabs.lt</a>.</span>`;
+    sin.hidden = !a.input; sin.value = ""; if (a.input) sin.placeholder = a.input;
+    cancelAnimationFrame(this.raf);
+    this.size();
+    this.toy = TOYS[a.toy](a);
+    const loop = now => { this.toy.draw(now / 1000); if (!reduce) this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    if (reduce) setTimeout(() => this.toy.draw(performance.now() / 1000), 50);
+    // keep the panel in view under the tapped row
+    const r = S.getBoundingClientRect();
+    if (r.top > innerHeight * .7 || r.bottom > innerHeight) S.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  },
+  close() {
+    cancelAnimationFrame(this.raf); this.toy?.stop?.();
+    S.hidden = true; this.btn?.setAttribute("aria-expanded", "false"); this.btn?.focus();
+    this.app = this.btn = this.toy = null;
+  },
+  size() { this.C = fit(sc); }
+};
+$("#spec-close").addEventListener("click", () => spec.close());
+addEventListener("keydown", e => { if (e.key === "Escape" && spec.app) spec.close(); });
+const P = spec.ptr;
+function pt(e) { const b = sc.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
+sc.addEventListener("pointermove", e => {
+  const [x, y] = pt(e), now = performance.now(), dt = Math.max(1, now - P.t);
+  if (P.x >= 0) { P.vx = (x - P.x) / dt; P.vy = (y - P.y) / dt; }
+  P.x = x; P.y = y; P.t = now; spec.toy?.move?.(x, y);
+});
+sc.addEventListener("pointerdown", e => { sc.setPointerCapture(e.pointerId); const [x, y] = pt(e); P.x = x; P.y = y; P.down = true; spec.toy?.down?.(x, y); });
+sc.addEventListener("pointerup", () => { P.down = false; spec.toy?.up?.(); });
+sc.addEventListener("pointerleave", () => { if (!P.down) { P.x = P.y = -1; } });
+sin.addEventListener("input", () => spec.toy?.text?.(sin.value));
+
+/* ---------- toys ---------- */
+const col = (a, l = 62, al = 1) => `hsla(${a.hue},${a.sat ?? 70}%,${l}%,${al})`;
+const ink = (al = 1) => `rgba(244,244,241,${al})`;
+const ctx = () => spec.C;
+function clear() { const { c, w, h } = ctx(); c.clearRect(0, 0, w, h); return ctx(); }
+function txt(c, s, x, y, size, color, weight = 500, align = "center") {
+  c.font = `${weight} ${size}px "Bricolage Grotesque",system-ui,sans-serif`; c.textAlign = align; c.textBaseline = "middle"; c.fillStyle = color; c.fillText(s, x, y);
+}
+let audio;
+function click(hi) {
+  try {
+    audio ??= new AudioContext();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = hi ? 1760 : 1100; g.gain.setValueAtTime(.25, audio.currentTime); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .05);
+    o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + .06);
+  } catch (e) {}
+}
+
+const TOYS = {
+  globe(a) {
+    // dotted earth from a coarse land mask (lat bands, lon ranges)
+    const land = [[70,[-160,-60],[-45,-20],[10,180]],[60,[-165,-55],[-10,180]],[50,[-130,-55],[-10,140]],[40,[-125,-70],[-10,45],[50,140]],[30,[-115,-80],[-15,35],[40,120]],[20,[-105,-75],[-17,55],[70,110]],[10,[-85,-60],[-15,50],[75,125]],[0,[-80,-35],[9,42],[95,135]],[-10,[-78,-35],[12,40],[115,150]],[-20,[-70,-40],[13,35],[115,150]],[-30,[-72,-50],[17,30],[115,153]],[-40,[-73,-62],[145,148],[172,176]]];
+    const pts = [];
+    for (const [lat, ...rs] of land) for (let la = lat; la > lat - 10; la -= 3.2) for (const [l0, l1] of rs) for (let lo = l0; lo < l1; lo += 3.2) pts.push([la * Math.PI / 180, lo * Math.PI / 180]);
+    let rot = 0, spin = .25, drag = null;
+    return {
+      down(x) { drag = x; }, up() { drag = null; },
+      move(x) { if (drag !== null) { spin = (x - drag) * .02; rot += (x - drag) * .01; drag = x; } },
+      draw(t) {
+        const { c, w, h } = clear(), R = Math.min(w, h) * .38, cx = w / 2, cy = h / 2 + 10;
+        if (drag === null) { rot += spin * .016; spin += (.25 - spin) * .02; }
+        const sun = t * .05;
+        const g = c.createRadialGradient(cx - R * .3, cy - R * .3, R * .1, cx, cy, R);
+        g.addColorStop(0, col(a, 14)); g.addColorStop(1, "#000");
+        c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+        c.strokeStyle = col(a, 50, .35); c.stroke();
+        for (const [la, lo] of pts) {
+          const L = lo + rot, z = Math.cos(la) * Math.cos(L); if (z < 0) continue;
+          const x = cx + R * Math.cos(la) * Math.sin(L), y = cy - R * Math.sin(la);
+          const day = Math.cos(la) * Math.cos(L - sun - rot) > -.1;
+          c.fillStyle = day ? col(a, 70, .4 + z * .6) : ink(.12 + z * .2);
+          c.beginPath(); c.arc(x, y, 1 + z * 1.1, 0, 7); c.fill();
+        }
+      }
+    };
+  },
+  mdot(a) {
+    const names = ["Phone", "Messages", "Camera", "Maps", "Music", "Notes", "Clock", "Mail", "Photos", "Files", "Wallet", "Weather"];
+    let hit = -1, hitT = 0;
+    const cells = () => { const { w, h } = ctx(), cols = 4, s = Math.min(w / 6, h / 4.5); return names.map((n, i) => ({ n, x: w / 2 + ((i % cols) - 1.5) * s * 1.25, y: h / 2 + 18 + (Math.floor(i / cols) - 1) * s * 1.25, s })); };
+    return {
+      down(x, y) { cells().forEach((cl, i) => { if (Math.hypot(x - cl.x, y - cl.y) < cl.s * .5) { hit = i; hitT = performance.now(); } }); },
+      draw() {
+        const { c } = clear(), age = (performance.now() - hitT) / 1000;
+        cells().forEach((cl, i) => {
+          const on = i === hit && age < .8, k = on ? 1 + .12 * Math.sin(Math.min(1, age * 3) * Math.PI) : 1;
+          const over = Math.hypot(P.x - cl.x, P.y - cl.y) < cl.s * .5;
+          c.strokeStyle = ink(over || on ? 1 : .55); c.lineWidth = 1.5;
+          c.beginPath(); c.arc(cl.x, cl.y, cl.s * .3 * k, 0, 7); if (on) { c.fillStyle = ink(1); c.fill(); } c.stroke();
+          txt(c, cl.n[0], cl.x, cl.y + 1, cl.s * .24, on ? "#000" : ink(.9), 650);
+          txt(c, cl.n, cl.x, cl.y + cl.s * .48, 11, ink(.5), 400);
+        });
+        if (hit >= 0 && age < 1.2) txt(c, `Opening ${names[hit]}`, ctx().w / 2, ctx().h - 22, 13, ink(.7 * (1 - age / 1.2)));
+      }
+    };
+  },
+  mdash(a) {
+    const all = ["calendar", "camera", "chrome", "clock", "contacts", "drive", "files", "gmail", "maps", "messages", "music", "notes", "phone", "photos", "settings", "spotify", "telegram", "terra", "tremo", "weather", "youtube"];
+    let q = "", blink = 0;
+    return {
+      text(v) { q = v.toLowerCase().trim(); },
+      draw(t) {
+        const { c, w, h } = clear();
+        const list = all.filter(n => n.includes(q)).slice(0, 7);
+        txt(c, new Date().toTimeString().slice(0, 5), 24, 40, 30, ink(1), 700, "left");
+        list.forEach((n, i) => {
+          const y = 86 + i * 26;
+          if (q && n.startsWith(q)) { txt(c, q, 24, y, 17, ink(1), 600, "left"); c.font = `600 17px "Bricolage Grotesque"`; const qw = c.measureText(q).width; txt(c, n.slice(q.length), 24 + qw, y, 17, ink(.45), 400, "left"); }
+          else txt(c, n, 24, y, 17, ink(i === 0 && q ? 1 : .55), 400, "left");
+        });
+        if (!list.length) txt(c, "no app called that", 24, 86, 15, ink(.4), 400, "left");
+        if (!q && Math.floor(t * 2) % 2) txt(c, "_", 24, h * .78, 20, ink(.7), 400, "left");
+      }
+    };
+  },
+  wave(a) {
+    const tips = ["Ask what they need first.", "Pause. Let them finish.", "Name the next step.", "Say the price, then stop.", "Repeat their words back."];
+    let tip = 0, shown = -9;
+    return {
+      down() { tip = (tip + 1) % tips.length; shown = performance.now(); },
+      move(x, y) { if (performance.now() - shown > 2500 && Math.abs(y - ctx().h / 2) < 40) { tip = (tip + 1) % tips.length; shown = performance.now(); } },
+      draw(t) {
+        const { c, w, h } = clear(), mid = h / 2;
+        for (let i = 0; i < 64; i++) {
+          const x = w * .08 + i * (w * .84 / 63);
+          const near = P.x >= 0 ? Math.exp(-((x - P.x) ** 2) / 4000) : 0;
+          const amp = (Math.sin(t * 3 + i * .45) * .5 + .5) * (Math.sin(t * 1.3 + i * .12) * .5 + .5) * h * .18 + near * h * .14 + 3;
+          c.fillStyle = col(a, 55 + near * 25, .5 + near * .5);
+          c.fillRect(x - 2, mid - amp, 4, amp * 2);
+        }
+        const age = (performance.now() - shown) / 1000;
+        if (age < 2.6) {
+          const al = Math.min(1, age * 4, (2.6 - age) * 2);
+          c.fillStyle = col(a, 12, .92 * al); c.beginPath(); c.roundRect(w / 2 - 140, h * .78 - 20, 280, 40, 20); c.fill();
+          txt(c, tips[tip], w / 2, h * .78, 15, ink(al), 500);
+        }
+      }
+    };
+  },
+  shake(a) {
+    let energy = 0, last = 0, flips = 0;
+    return {
+      move() { const sp = Math.hypot(P.vx, P.vy); if (sp > 1.6) { energy = Math.min(1, energy + sp * .03); } },
+      draw() {
+        const { c, w, h } = clear();
+        energy *= .985; const on = energy > .5;
+        if (on) {
+          const g = c.createRadialGradient(w / 2, h * .25, 10, w / 2, h * .6, h);
+          g.addColorStop(0, col(a, 85, .95)); g.addColorStop(.35, col(a, 60, .35)); g.addColorStop(1, "rgba(0,0,0,0)");
+          c.fillStyle = g; c.beginPath(); c.moveTo(w / 2 - 22, h * .3); c.lineTo(w / 2 + 22, h * .3); c.lineTo(w, h); c.lineTo(0, h); c.fill();
+        }
+        // phone
+        const jx = (Math.random() - .5) * energy * 8;
+        c.strokeStyle = ink(.85); c.lineWidth = 2; c.beginPath(); c.roundRect(w / 2 - 28 + jx, h * .1, 56, 100, 10); c.stroke();
+        c.fillStyle = on ? col(a, 85) : ink(.25); c.beginPath(); c.arc(w / 2 + jx, h * .1 + 14, 5, 0, 7); c.fill();
+        c.fillStyle = ink(.15); c.fillRect(w * .2, h - 24, w * .6, 4);
+        c.fillStyle = col(a, 65); c.fillRect(w * .2, h - 24, w * .6 * energy, 4);
+        txt(c, on ? "Light on" : "Shake harder", w / 2, h - 44, 13, ink(.6));
+      }
+    };
+  },
+  prompter(a) {
+    const script = "Good evening everyone. Thank you for coming tonight. We started with one small idea: apps that do one thing and do it well. No ads. No accounts. You pay once and it is yours. Tonight I want to show you what that looks like. The words move when I speak and wait when I stop.".split(" ");
+    let pos = 0;
+    return {
+      draw(t) {
+        const { c, w, h } = clear();
+        if (P.down) pos += .05; if (pos > script.length) pos = 0;
+        c.font = `600 22px "Bricolage Grotesque"`; c.textAlign = "left"; c.textBaseline = "middle";
+        let x = 24, y = 48, lineH = 34;
+        const lines = []; let cur = [];
+        script.forEach((wd, i) => { const ww = c.measureText(wd + " ").width; if (x + ww > w - 24) { lines.push(cur); cur = []; x = 24; } cur.push([wd, i, x]); x += ww; });
+        lines.push(cur);
+        const curLine = lines.findIndex(l => l.some(([, i]) => i >= Math.floor(pos)));
+        const off = Math.max(0, curLine - 1) * lineH;
+        lines.forEach((l, li) => l.forEach(([wd, i, xx]) => { const yy = y + li * lineH - off; if (yy < 10 || yy > h - 30) return; c.fillStyle = i < pos ? ink(.3) : Math.floor(pos) === i ? col(a, 66) : ink(.95); c.fillText(wd, xx, yy); }));
+        c.fillStyle = P.down ? col(a, 60) : ink(.2); c.beginPath(); c.arc(w / 2, h - 22, P.down ? 9 + Math.sin(t * 12) * 2 : 7, 0, 7); c.fill();
+      }
+    };
+  },
+  lock(a) {
+    let hold = 0, locked = 0;
+    return {
+      down() { if (locked) locked = 0; },
+      draw(t) {
+        const { c, w, h } = clear(), cx = w / 2, cy = h / 2 + 6, R = Math.min(w, h) * .28;
+        if (P.down && !locked) hold = Math.min(1, hold + .012); else if (!locked) hold = Math.max(0, hold - .03);
+        if (hold >= 1 && !locked) { locked = performance.now(); hold = 0; }
+        c.lineWidth = 6; c.strokeStyle = ink(.1); c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
+        c.strokeStyle = col(a, 62); c.beginPath(); c.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + hold * Math.PI * 2); c.stroke();
+        if (locked) {
+          const left = Math.max(0, 25 * 60 - Math.floor((performance.now() - locked) / 1000));
+          c.fillStyle = col(a, 62); c.beginPath(); c.arc(cx, cy, R - 10, 0, 7); c.fill();
+          txt(c, `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`, cx, cy - 6, R * .42, "#000", 700);
+          txt(c, "Phone locked. Tap to let go.", cx, cy + R * .32, 12, "rgba(0,0,0,.7)");
+        } else {
+          // padlock
+          c.lineWidth = 3; c.strokeStyle = ink(.9);
+          c.beginPath(); c.arc(cx, cy - R * .12 - hold * 6, R * .2, Math.PI, 0); c.stroke();
+          c.fillStyle = ink(.9); c.fillRect(cx - R * .3, cy - R * .12, R * .6, R * .45);
+          txt(c, hold ? "Keep holding" : "25 minutes of focus", cx, cy + R + 22, 13, ink(.6));
+        }
+      }
+    };
+  },
+  invoice(a) {
+    const items = a.id === "kvitra" ? [["Svetainės dizainas", 450], ["Logotipas", 180], ["Konsultacija, 2 val.", 90], ["Spauda", 35]] : [["Website design", 450], ["Logo", 180], ["Consulting, 2 h", 90], ["Printing", 35]];
+    const added = new Set([0]); let flash = -1, ft = 0, shown = 0;
+    const L = a.id === "kvitra" ? ["Sąskaita faktūra", "PVM 21%", "Iš viso"] : ["Invoice", "VAT 21%", "Total"];
+    return {
+      down(x, y) { const { h } = ctx(); items.forEach((it, i) => { const yy = h * .28 + i * 30; if (Math.abs(y - yy) < 14) { added.has(i) ? added.delete(i) : added.add(i); flash = i; ft = performance.now(); } }); },
+      draw() {
+        const { c, w, h } = clear(), x0 = w * .14, x1 = w * .86;
+        c.fillStyle = ink(.96); c.beginPath(); c.roundRect(x0 - 16, 14, x1 - x0 + 32, h - 28, 6); c.fill();
+        txt(c, L[0], x0, 38, 17, "#000", 700, "left"); txt(c, "#0042", x1, 38, 12, "rgba(0,0,0,.45)", 500, "right");
+        let sub = 0;
+        items.forEach(([n, p], i) => {
+          const y = h * .28 + i * 30, on = added.has(i), f = i === flash ? Math.max(0, 1 - (performance.now() - ft) / 500) : 0;
+          if (f) { c.fillStyle = col(a, 70, f * .5); c.fillRect(x0 - 8, y - 13, x1 - x0 + 16, 26); }
+          txt(c, (on ? "" : "+ ") + n, x0, y, 13, on ? "#000" : "rgba(0,0,0,.35)", on ? 500 : 400, "left");
+          txt(c, on ? `€${p.toFixed(2)}` : "", x1, y, 13, "#000", 500, "right");
+          if (on) sub += p;
+        });
+        const total = sub * 1.21; shown += (total - shown) * .15;
+        const yt = h * .28 + items.length * 30 + 12;
+        c.fillStyle = "rgba(0,0,0,.15)"; c.fillRect(x0, yt, x1 - x0, 1);
+        txt(c, L[1], x0, yt + 20, 12, "rgba(0,0,0,.55)", 400, "left"); txt(c, `€${(sub * .21).toFixed(2)}`, x1, yt + 20, 12, "rgba(0,0,0,.55)", 400, "right");
+        txt(c, L[2], x0, yt + 48, 16, "#000", 700, "left"); txt(c, `€${shown.toFixed(2)}`, x1, yt + 48, 20, col(a, 32), 750, "right");
+      }
+    };
+  },
+  qr(a) {
+    let s = "mlabs.lt", cells = [], target = [];
+    const N = 25;
+    function hash(str) { let x = 2166136261; for (const ch of str) { x ^= ch.charCodeAt(0); x = Math.imul(x, 16777619); } return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296; }; }
+    function build() {
+      const r = hash(s || " "); target = [];
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const fin = (fx, fy) => x >= fx && x < fx + 7 && y >= fy && y < fy + 7;
+        let on;
+        const f = [[0, 0], [N - 7, 0], [0, N - 7]].find(([fx, fy]) => fin(fx, fy));
+        if (f) { const dx = x - f[0], dy = y - f[1]; on = dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx > 1 && dx < 5 && dy > 1 && dy < 5); }
+        else if ([[7, 0], [N - 8, 0], [7, N - 8]].some(() => false)) on = false;
+        else on = r() > .52;
+        target.push(on ? 1 : 0);
+      }
+      if (!cells.length) cells = target.slice();
+    }
+    build();
+    return {
+      text(v) { s = v; build(); },
+      draw() {
+        const { c, w, h } = clear(), size = Math.min(w * .6, h * .52), cs = size / N, x0 = (w - size) / 2, y0 = h * .44 - size / 2;
+        c.fillStyle = ink(1); c.beginPath(); c.roundRect(x0 - cs * 2, y0 - cs * 2, size + cs * 4, size + cs * 4, 8); c.fill();
+        for (let i = 0; i < cells.length; i++) {
+          cells[i] += (target[i] - cells[i]) * .18;
+          const v = cells[i]; if (v < .03) continue;
+          const x = x0 + (i % N) * cs, y = y0 + Math.floor(i / N) * cs, k = cs * v;
+          c.fillStyle = "#000"; c.fillRect(x + (cs - k) / 2, y + (cs - k) / 2, k, k);
+        }
+      }
+    };
+  },
+  metronome(a) {
+    let bpm = 96, taps = [], start = performance.now() / 1000, lastBeat = -1;
+    return {
+      down() {
+        const now = performance.now() / 1000; taps = taps.filter(x => now - x < 3); taps.push(now);
+        if (taps.length > 1) { const d = (taps.at(-1) - taps[0]) / (taps.length - 1); bpm = Math.round(Math.min(240, Math.max(30, 60 / d))); start = now; lastBeat = -1; }
+      },
+      stop() {},
+      draw(t) {
+        const { c, w, h } = clear(), cx = w / 2, base = h * .86, L = h * .62;
+        const beatT = (t - start) * bpm / 60, beat = Math.floor(beatT);
+        if (beat !== lastBeat && beatT >= 0) { lastBeat = beat; if (taps.length) click(beat % 4 === 0); }
+        const ang = Math.sin(beatT * Math.PI) * .5;
+        c.strokeStyle = ink(.12); c.lineWidth = 1; c.beginPath(); c.moveTo(cx - L * .55, base); c.lineTo(cx, base - L - 10); c.lineTo(cx + L * .55, base); c.closePath(); c.stroke();
+        c.save(); c.translate(cx, base); c.rotate(ang);
+        c.strokeStyle = col(a, 66); c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -L); c.stroke();
+        c.fillStyle = col(a, 66); c.fillRect(-10, -L * .62, 20, 14); c.restore();
+        const ph = beatT - beat;
+        for (let i = 0; i < 4; i++) { c.fillStyle = i === ((beat % 4) + 4) % 4 ? col(a, 66, 1 - ph * .6) : ink(.18); c.beginPath(); c.arc(cx - 36 + i * 24, 26, i === 0 ? 6 : 4.5, 0, 7); c.fill(); }
+        txt(c, String(bpm), w * .85, h * .45, 40, ink(1), 720); txt(c, "bpm", w * .85, h * .45 + 28, 12, ink(.5));
+        if (!taps.length) txt(c, "Sound starts on your first tap", w * .15, h * .45, 11, ink(.4), 400);
+      }
+    };
+  },
+  stars(a) {
+    const { w, h } = ctx(); const r = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+    const st = Array.from({ length: 220 }, () => ({ x: r() * w, y: r() * h, m: r() ** 3, tw: r() * 6 }));
+    const names = ["Vega", "Deneb", "Altair", "Capella", "Polaris", "Arcturus", "Sirius", "Rigel"];
+    st.slice(0, 8).forEach((s, i) => { s.m = 1; s.name = names[i]; });
+    return {
+      draw(t) {
+        const { c, w, h } = clear();
+        const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, col(a, 6)); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+        const near = P.x >= 0 ? st.filter(s => Math.hypot(s.x - P.x, s.y - P.y) < 110 && s.m > .15).slice(0, 6) : [];
+        c.strokeStyle = col(a, 72, .5); c.lineWidth = 1;
+        for (let i = 1; i < near.length; i++) { c.beginPath(); c.moveTo(near[i - 1].x, near[i - 1].y); c.lineTo(near[i].x, near[i].y); c.stroke(); }
+        for (const s of st) {
+          const tw = .6 + .4 * Math.sin(t * 2 + s.tw);
+          c.fillStyle = ink((.25 + s.m * .75) * tw); c.beginPath(); c.arc(s.x, s.y, .5 + s.m * 1.6, 0, 7); c.fill();
+          if (s.name && P.x >= 0 && Math.hypot(s.x - P.x, s.y - P.y) < 110) txt(c, s.name, s.x + 8, s.y - 8, 11, col(a, 80), 500, "left");
+        }
+        if (P.x >= 0) { c.strokeStyle = ink(.25); c.beginPath(); c.arc(P.x, P.y, 110, 0, 7); c.stroke(); }
+        txt(c, "Tonight: good, 7 of 10", w - 16, h - 18, 12, col(a, 80), 500, "right");
+      }
+    };
+  },
+  wind(a) {
+    const { w, h } = ctx();
+    const ps = Array.from({ length: 260 }, () => ({ x: Math.random() * w, y: Math.random() * h, a: 0 }));
+    let gust = 0;
+    return {
+      draw(t) {
+        const { c, w, h } = ctx();
+        c.fillStyle = "rgba(0,0,0,.14)"; c.fillRect(0, 0, w, h);
+        gust = gust * .97 + Math.hypot(P.vx, P.vy) * .08; P.vx *= .9; P.vy *= .9;
+        const speed = 2 + gust * 6;
+        for (const p of ps) {
+          const ang = Math.sin(p.y * .012 + t * .6) * .4 + Math.cos(p.x * .008 - t * .3) * .3;
+          let dx = Math.cos(ang) * speed, dy = Math.sin(ang) * speed;
+          if (P.x >= 0) { const d = Math.hypot(p.x - P.x, p.y - P.y); if (d < 90) { dx += P.vx * 8 * (1 - d / 90); dy += P.vy * 8 * (1 - d / 90); } }
+          c.strokeStyle = col(a, 70, .55); c.lineWidth = 1.2; c.beginPath(); c.moveTo(p.x, p.y); p.x += dx; p.y += dy; c.lineTo(p.x, p.y); c.stroke();
+          if (p.x > w || p.x < 0 || p.y < 0 || p.y > h) { p.x = Math.random() < .8 ? 0 : Math.random() * w; p.y = Math.random() * h; }
+        }
+        const ms = (4 + gust * 9).toFixed(1), ok = ms < 9;
+        c.fillStyle = "rgba(0,0,0,.7)"; c.fillRect(w - 180, h - 52, 170, 42);
+        txt(c, `${ms} m/s at 120 m`, w - 20, h - 40, 12, ink(.7), 400, "right");
+        txt(c, ok ? "Good to fly" : "Too windy", w - 20, h - 22, 15, ok ? col(a, 75) : "hsl(10,80%,65%)", 700, "right");
+      }
+    };
+  },
+  scan(a) {
+    let sy = 0, done = false, dragging = false;
+    return {
+      down(x, y) { dragging = true; done = false; sy = y; }, up() { dragging = false; if (sy > ctx().h * .85) done = true; },
+      move(x, y) { if (dragging) sy = Math.max(sy, y); },
+      draw(t) {
+        const { c, w, h } = clear(), pw = w * .46, x0 = (w - pw) / 2, y0 = h * .08, ph = h * .84;
+        if (!dragging && !done && !P.down) sy = (Math.sin(t * .8) * .5 + .5) * h * .3;
+        // the page, tilted until scanned
+        c.save();
+        const k = Math.min(1, sy / (h * .85));
+        c.translate(w / 2, h / 2); c.rotate((1 - k) * -.08); c.translate(-w / 2, -h / 2);
+        c.fillStyle = done ? ink(1) : `rgba(${200 + 44 * k},${196 + 48 * k},${186 + 55 * k},1)`; c.fillRect(x0, y0, pw, ph);
+        c.fillStyle = "rgba(0,0,0,.6)";
+        for (let i = 0; i < 14; i++) { const lw = pw * (.5 + ((i * 37) % 40) / 100); c.fillRect(x0 + 16, y0 + 26 + i * (ph - 50) / 14, Math.min(lw, pw - 32), 3); }
+        c.restore();
+        if (!done) { c.fillStyle = col(a, 65, .25); c.fillRect(x0 - 10, 0, pw + 20, sy); c.fillStyle = col(a, 70); c.fillRect(x0 - 14, sy - 1, pw + 28, 2); }
+        else txt(c, "Saved as PDF. No watermark.", w / 2, h - 12, 12, col(a, 75));
+      }
+    };
+  },
+  balance(a) {
+    const L = [], R = []; let ang = 0;
+    return {
+      down(x) { (x < ctx().w / 2 ? L : R).push({ y: -20, v: 0 }); if (L.length + R.length > 24) { L.length = Math.min(L.length, 12); R.length = Math.min(R.length, 12); } },
+      draw() {
+        const { c, w, h } = clear(), cx = w / 2, py = h * .45, arm = w * .32;
+        const target = Math.max(-.35, Math.min(.35, (R.length - L.length) * .06)); ang += (target - ang) * .08;
+        c.strokeStyle = ink(.5); c.lineWidth = 2; c.beginPath(); c.moveTo(cx, py); c.lineTo(cx, h * .9); c.stroke();
+        c.save(); c.translate(cx, py); c.rotate(ang); c.strokeStyle = col(a, 66); c.lineWidth = 4; c.beginPath(); c.moveTo(-arm, 0); c.lineTo(arm, 0); c.stroke(); c.restore();
+        [[L, -1], [R, 1]].forEach(([pile, s]) => {
+          const px = cx + Math.cos(ang) * arm * s, pyy = py + Math.sin(ang) * arm * s;
+          c.strokeStyle = ink(.5); c.lineWidth = 1; c.beginPath(); c.moveTo(px, pyy); c.lineTo(px, pyy + 40); c.stroke();
+          c.fillStyle = ink(.12); c.fillRect(px - 40, pyy + 40, 80, 4);
+          pile.forEach((coin, i) => { const ty = pyy + 34 - i * 6; coin.v += .6; coin.y = Math.min(ty, coin.y + coin.v); c.fillStyle = col(a, 50 + (i % 2) * 15); c.beginPath(); c.ellipse(px, coin.y, 18, 4, 0, 0, 7); c.fill(); });
+        });
+        txt(c, L.length === R.length ? "Balanced" : (L.length > R.length ? "Debit heavy" : "Credit heavy"), cx, h * .95, 13, ink(.6));
+        txt(c, "Debit", cx - arm, py - 30, 12, ink(.5)); txt(c, "Credit", cx + arm, py - 30, 12, ink(.5));
+      }
+    };
+  }
+};
+})();
