@@ -6,6 +6,8 @@ Studio site for m.labs. Repo i-marx/mlabs-site (public), GitHub Pages from main,
 A periodic table of m.labs apps. Black and white, Bricolage Grotesque, each app's own colour shows only when its element is opened. Hero: "m." over "labs", rings spread from the dot, taps drop coloured ripples. Each element opens a specimen panel with a small playable toy of the app. App data lives in apps.js.
 
 ## Done
+- Dec 5, 14:00 (Marius: "this has to be a showcase of what m.labs can do"): websites join the table as elements 16 to 18, family Websites: gramcoin.io (live, Visit button, coin to flick: Gram / TON), pasistatyk.lt (not public yet, isometric house you drag to resize, area live, tap for a second storey), septikai.lt (not public yet, drag the tank on a plot, distances to house and well). When pasistatyk or septikai go public, set status live and url in apps.js.
+- Dec 5, 13:55: the logo dot is a tap-tempo metronome (see Easter eggs).
 - Dec 5, 12:00: share image og.png (1200x630) and og/twitter tags.
 - Dec 5: v1 live on GitHub Pages: ripple hero, 15-element table, 15 toys (globe, launcher icons, text launcher, voice wave, shake light, teleprompter, focus lock, invoice x2, QR, metronome with sound, star sky, wind, scanner, debit/credit balance), rules section, footer with hello@mlabs.lt. Privacy pages for Siderel, Aerivo, Docra, Billeva at /<app>/privacy/.
 
