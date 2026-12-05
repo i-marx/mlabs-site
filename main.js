@@ -11,15 +11,16 @@ function fit(cv) {
   return { c, w: r.width, h: r.height };
 }
 
-/* ---------- hero: ripples from the dot ---------- */
+/* ---------- hero: the dot is a metronome, its rings keep your rhythm ---------- */
 const hero = $(".hero"), rc = $("#ripple"), dot = $("#dot");
-let H = fit(rc), sources = [], heroOn = true, t0 = performance.now();
+let H = fit(rc), sources = [], heroOn = true;
 function dotPos() {
   const a = dot.getBoundingClientRect(), b = rc.getBoundingClientRect();
   return { x: a.left - b.left + a.width * .5, y: a.top - b.top + a.height * .78 };
 }
 function addSource(x, y, hue) { sources.push({ x, y, born: performance.now(), hue }); if (sources.length > 14) sources.shift(); }
 hero.addEventListener("pointerdown", e => {
+  if (e.target === dot) return;
   const b = rc.getBoundingClientRect();
   addSource(e.clientX - b.left, e.clientY - b.top, APPS[Math.floor(Math.random() * APPS.length)].hue);
   $("#hint").classList.add("gone");
@@ -27,19 +28,64 @@ hero.addEventListener("pointerdown", e => {
 addEventListener("resize", () => { H = fit(rc); if (spec.app) spec.size(); });
 new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; if (heroOn) requestAnimationFrame(drawHero); }).observe(hero);
 
+// Beats: every ring that leaves the dot. pattern = gaps in seconds, looped. v = ring speed px/s.
+const TONARO = 318;
+let pattern = [2.1], pi = 0, speed = 22, beats = [], loudUntil = 0, taps = [];
+let nextBeat = performance.now();
+(() => { // fill the screen with the resting rings at load
+  const back = Math.hypot(innerWidth, innerHeight) / speed * 1000;
+  for (let t = nextBeat - back; t < nextBeat; t += 2100) beats.push({ t, v: speed });
+})();
+function beat(t, loud, accent) {
+  beats.push({ t, v: speed, loud, accent });
+  if (loud) { click(accent); dot.classList.remove("hit"); void dot.offsetWidth; dot.classList.add("hit"); }
+}
+function onDot(e) {
+  e.preventDefault(); e.stopPropagation();
+  const now = performance.now();
+  if (taps.length && now - taps[taps.length - 1] > 2500) taps = [];
+  taps.push(now);
+  if (taps.length > 9) taps.shift();
+  $("#hint").classList.add("gone");
+  if (taps.length === 1) { // a single tap: one tick, rings carry on as they were
+    speed = Math.max(speed, 22);
+    beat(now, true, true);
+  } else {
+    const gaps = taps.slice(1).map((x, i) => Math.min(2.5, Math.max(.12, (x - taps[i]) / 1000)));
+    pattern = gaps; pi = 0; speed = 95;
+    beat(now, true, false);
+    nextBeat = now + pattern[0] * 1000;
+    loudUntil = now + 15000;
+  }
+  if (reduce) requestAnimationFrame(drawHero);
+}
+dot.addEventListener("pointerdown", onDot);
+dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") onDot(e); });
+
 function drawHero(now) {
   const { c, w, h } = H; c.clearRect(0, 0, w, h);
-  const d = dotPos(), t = Math.max(0, now - t0) / 1000;
-  // the dot's own steady rings
-  const gap = 46, maxR = Math.hypot(w, h);
-  c.lineWidth = 1;
-  for (let r = (t * 22) % gap; r < maxR; r += gap) {
-    const a = Math.max(0, .22 * (1 - r / (maxR * .7)));
-    if (a <= 0) break;
-    c.strokeStyle = `rgba(244,244,241,${a})`;
+  const d = dotPos(), maxR = Math.hypot(w, h);
+  // keep the rhythm going: audible for 15 s after the last tap, silent rings forever after
+  let guard = 0;
+  while (nextBeat <= now && guard++ < 64) {
+    const loud = nextBeat < loudUntil, accent = pattern.length > 1 && pi % pattern.length === 0;
+    beat(nextBeat, loud && now - nextBeat < 120, accent);
+    nextBeat += pattern[pi % pattern.length] * 1000; pi++;
+  }
+  beats = beats.filter(b => (now - b.t) / 1000 * b.v < maxR);
+  for (const b of beats) {
+    const r = (now - b.t) / 1000 * b.v; if (r < 0) continue;
+    const fade = Math.max(0, 1 - r / (maxR * .7)); if (!fade) continue;
+    if (b.loud) {
+      c.lineWidth = b.accent ? 2.5 : 1.8;
+      c.strokeStyle = b.accent ? `hsla(${TONARO},80%,68%,${.85 * fade})` : `rgba(244,244,241,${.7 * fade})`;
+    } else {
+      c.lineWidth = 1;
+      c.strokeStyle = b.accent ? `hsla(${TONARO},70%,66%,${.3 * fade})` : `rgba(244,244,241,${.22 * fade})`;
+    }
     c.beginPath(); c.arc(d.x, d.y, r, 0, 7); c.stroke();
   }
-  // tapped ripples, in app colours, interfering with the dot's rings
+  // tapped ripples, in app colours, crossing the dot's rings
   sources = sources.filter(s => now - s.born < 6000);
   for (const s of sources) {
     const age = Math.max(0, now - s.born) / 1000;
@@ -50,11 +96,9 @@ function drawHero(now) {
       c.beginPath(); c.arc(s.x, s.y, r, 0, 7); c.stroke();
     }
   }
-  if (heroOn && !reduce) requestAnimationFrame(drawHero);
+  if (heroOn && (!reduce || now < loudUntil)) requestAnimationFrame(drawHero);
 }
 requestAnimationFrame(drawHero);
-// one welcome ripple from the dot
-setTimeout(() => { const d = dotPos(); addSource(d.x, d.y, 212); if (reduce) drawHero(performance.now()); }, 500);
 
 /* ---------- the table ---------- */
 const grid = $("#elements");

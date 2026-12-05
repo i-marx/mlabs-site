@@ -15,6 +15,11 @@ A periodic table of m.labs apps. Black and white, Bricolage Grotesque, each app'
 ## Direction (Marius, Dec 5)
 No dashboard on the site at all. No plain utility tools (QR maker, scanner, weather, invoices, teleprompter): they don't fit visually. The site must feel like cutting-edge innovation, never a gimmick: future, design, function, aesthetics, graphics, out-of-the-box thinking, determination, fun, interest, mystery. Show that work never stops. Marius wants to see ideas before they go live: build each big piece as a preview first, republish the private preview artifact (slug ccfa616d-7ac8-427b-b411-f820a0175900, https://claude.ai/artifact/SK56kgcw6SH7Xfm13qjJfq) and wait for his OK before it goes to mlabs.lt.
 
+## Easter eggs (Marius, Dec 5: "a ton of little fun easter eggs all over")
+Rule: each egg is found, never explained on the page; quick to trigger, rewarding, never blocks reading. Keep a private list here so none repeat.
+- Done: the logo dot is Tonaro. Tap it a few times and it ticks your rhythm for 15 s, rings leave the dot on every beat, and after it stops the background rings keep your pattern (pink ring marks the start of each bar).
+- Ideas: type "terra" anywhere and the page spins into the globe; shake the phone and the screen lights up like Tremo; hold a finger down for 25 s and the page locks like Zenataro, with a countdown; the Konami code; console message for developers who open DevTools; the 404 page as its own little toy; the favicon dot blinks to the rhythm you set; a hidden 16th element.
+
 ## Next
 0. Preview for Marius: (a) element 16, an unknown "?" square at the end of the table that hints at the next app and opens a small riddle; (b) the studio pulse, a live strip of what shipped this week drawn from the dashboard; (c) the page follows the real sun for the visitor's time zone (light at noon, deep night at night), Terra's idea applied to the whole site. Show all three as one private preview, then ship what he likes.
 
