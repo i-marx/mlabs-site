@@ -78,6 +78,9 @@ a{color:inherit}
 .spec-cta{margin:0 0 1.2rem}
 .btn{display:inline-block;background:hsl(var(--h) var(--s) 70%);color:#000;text-decoration:none;font-weight:620;padding:.7rem 1.2rem;border-radius:999px}
 .btn:hover{background:var(--paper)}
+.btn.ghost{background:none;color:hsl(var(--h) var(--s) 75%);border:1px solid hsl(var(--h) var(--s) 45%)}
+.btn.ghost:hover{color:var(--paper);border-color:var(--paper)}
+.spec-cta{display:flex;flex-wrap:wrap;gap:.6rem}
 .note{color:var(--mute);font-size:var(--step-1)}
 .spec-close{align-self:flex-start;background:none;border:1px solid var(--line);color:var(--mute);font:inherit;font-size:var(--step-1);padding:.35rem .9rem;border-radius:999px;cursor:pointer}
 .spec-close:hover{color:var(--paper);border-color:var(--paper)}

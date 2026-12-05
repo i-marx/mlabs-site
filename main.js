@@ -136,12 +136,22 @@ const spec = {
     S.style.animation = "none"; S.offsetHeight; S.style.animation = "";
     $("#spec-symbol").textContent = `${APPS.indexOf(a) + 1}  ${a.sym}  ${a.fam}`;
     $("#spec-name").textContent = a.name;
+    try { history.replaceState(null, "", "#" + a.id); } catch (e) {}
     $("#spec-what").textContent = a.what;
     $("#spec-try").textContent = a.tryText;
     const st = a.web ? (a.status === "live" ? "Live" : "Being built, not public yet") : { live: "On Google Play", test: "In closed testing, coming to Google Play", soon: "Being built, coming to Google Play" }[a.status];
     $("#spec-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${st}</dd>${a.web ? "" : "<dt>Ads</dt><dd>None</dd>"}`;
-    $("#spec-cta").innerHTML = a.url ? `<a class="btn" href="${a.url}" target="_blank" rel="noopener">Visit ${a.name}</a>` : a.web ? `<span class="note">Not public yet. Want an early look? Write to <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name)}">hello@mlabs.lt</a>.</span>` : a.play ? `<a class="btn" href="${a.play}" target="_blank" rel="noopener">Get it on Google Play</a>`
-      : `<span class="note">Want to try it first? Write to <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name + " tester")}">hello@mlabs.lt</a>.</span>`;
+    {
+      const play = a.play || (a.status === "live" && a.pkg ? `https://play.google.com/store/apps/details?id=${a.pkg}` : "");
+      const btns = [];
+      if (play) btns.push(`<a class="btn" href="${play}" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>`);
+      if (a.url) btns.push(`<a class="btn" href="${a.url}" target="_blank" rel="noopener noreferrer">Visit ${a.name}</a>`);
+      if (a.site) btns.push(`<a class="btn ghost" href="${a.site}" target="_blank" rel="noopener noreferrer">${a.site.replace("https://", "")}</a>`);
+      if (!btns.length) btns.push(a.web
+        ? `<span class="note">Not public yet. Want an early look? Write to <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name)}">hello@mlabs.lt</a>.</span>`
+        : `<span class="note">Coming to Google Play. Want to test it first? Write to <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name + " tester")}">hello@mlabs.lt</a>.</span>`);
+      $("#spec-cta").innerHTML = btns.join(" ");
+    }
     sin.hidden = !a.input; sin.value = ""; if (a.input) sin.placeholder = a.input;
     cancelAnimationFrame(this.raf);
     this.size();
@@ -156,6 +166,7 @@ const spec = {
   close() {
     cancelAnimationFrame(this.raf); this.toy?.stop?.();
     S.hidden = true; this.btn?.setAttribute("aria-expanded", "false"); this.btn?.focus();
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
     this.app = this.btn = this.toy = null;
   },
   size() { this.C = fit(sc); }
@@ -173,6 +184,13 @@ sc.addEventListener("pointerdown", e => { sc.setPointerCapture(e.pointerId); con
 sc.addEventListener("pointerup", () => { P.down = false; spec.toy?.up?.(); });
 sc.addEventListener("pointerleave", () => { if (!P.down) { P.x = P.y = -1; } });
 sin.addEventListener("input", () => spec.toy?.text?.(sin.value));
+
+function fromHash() {
+  const id = decodeURIComponent(location.hash.slice(1)), i = APPS.findIndex(a => a.id === id);
+  if (i >= 0 && spec.app !== APPS[i]) { spec.open(APPS[i], grid.children[i]); S.scrollIntoView({ block: "center" }); }
+}
+addEventListener("hashchange", fromHash);
+setTimeout(fromHash, 60);
 
 /* ---------- toys ---------- */
 const col = (a, l = 62, al = 1) => `hsla(${a.hue},${a.sat ?? 70}%,${l}%,${al})`;
