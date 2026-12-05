@@ -25,6 +25,7 @@
 
 <header class="hero" id="top">
   <canvas class="hero-canvas" id="ripple" aria-hidden="true"></canvas>
+  <div class="sky" id="sky" aria-hidden="true"></div>
   <div class="hero-inner">
     <h1 class="logo" aria-label="m.labs">
       <span class="logo-m">m<span class="logo-dot" id="dot" role="button" tabindex="0" aria-label="Tap a rhythm">.</span></span>
@@ -37,6 +38,10 @@
 </header>
 
 <main>
+  <section class="pulse" aria-label="Latest from the lab">
+    <p class="pulse-now"><span class="pulse-beat" aria-hidden="true"></span><span id="pulse-ago">The lab is open</span></p>
+    <ol class="pulse-list" id="pulse-list"></ol>
+  </section>
   <section class="table-wrap" id="table" aria-labelledby="table-title">
     <div class="table-head">
       <h2 id="table-title">The table</h2>

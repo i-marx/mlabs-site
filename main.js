@@ -104,10 +104,10 @@ requestAnimationFrame(drawHero);
 const grid = $("#elements");
 APPS.forEach((a, i) => {
   const b = document.createElement("button");
-  b.className = "el"; b.type = "button"; b.setAttribute("role", "listitem");
+  b.className = "el" + (a.mystery ? " mystery" : ""); b.type = "button"; b.setAttribute("role", "listitem");
   b.style.setProperty("--h", a.hue); b.style.setProperty("--s", (a.sat ?? 62) + "%");
   b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "specimen");
-  const st = a.web ? (a.status === "live" ? "Live website" : "Website, coming soon") : { live: "On Google Play", test: "In testing", soon: "Coming soon" }[a.status];
+  const st = a.mystery ? "In the lab" : a.web ? (a.status === "live" ? "Live website" : "Website, coming soon") : { live: "On Google Play", test: "In testing", soon: "Coming soon" }[a.status];
   b.setAttribute("aria-label", `${a.name}, ${st}`);
   b.innerHTML = `<span class="el-glow"></span><span class="el-num">${i + 1}</span><span class="el-state ${a.status}"></span><span class="el-sym">${a.sym}</span><span class="el-name">${a.name}</span>`;
   b.addEventListener("click", () => spec.app === a ? spec.close() : spec.open(a, b));
@@ -139,14 +139,15 @@ const spec = {
     try { history.replaceState(null, "", "#" + a.id); } catch (e) {}
     $("#spec-what").textContent = a.what;
     $("#spec-try").textContent = a.tryText;
-    const st = a.web ? (a.status === "live" ? "Live" : "Being built, not public yet") : { live: "On Google Play", test: "In closed testing, coming to Google Play", soon: "Being built, coming to Google Play" }[a.status];
-    $("#spec-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${st}</dd>${a.web ? "" : "<dt>Ads</dt><dd>None</dd>"}`;
+    const st = a.mystery ? "In the lab, not announced" : a.web ? (a.status === "live" ? "Live" : "Being built, not public yet") : { live: "On Google Play", test: "In closed testing, coming to Google Play", soon: "Being built, coming to Google Play" }[a.status];
+    $("#spec-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${st}</dd>${a.web || a.mystery ? "" : "<dt>Ads</dt><dd>None</dd>"}`;
     {
       const play = a.play || (a.status === "live" && a.pkg ? `https://play.google.com/store/apps/details?id=${a.pkg}` : "");
       const btns = [];
       if (play) btns.push(`<a class="btn" href="${play}" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>`);
       if (a.url) btns.push(`<a class="btn" href="${a.url}" target="_blank" rel="noopener noreferrer">Visit ${a.name}</a>`);
       if (a.site) btns.push(`<a class="btn ghost" href="${a.site}" target="_blank" rel="noopener noreferrer">${a.site.replace("https://", "")}</a>`);
+      if (a.mystery) btns.push(`<span class="note">Think you know what it is? Tell us at <a href="mailto:hello@mlabs.lt?subject=Element%2019">hello@mlabs.lt</a>.</span>`);
       if (!btns.length) btns.push(a.web
         ? `<span class="note">Not public yet. Want an early look? Write to <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name)}">hello@mlabs.lt</a>.</span>`
         : `<span class="note">Coming to Google Play. Want to test it first? Write to <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name + " tester")}">hello@mlabs.lt</a>.</span>`);
@@ -192,6 +193,41 @@ function fromHash() {
 addEventListener("hashchange", fromHash);
 setTimeout(fromHash, 60);
 
+/* ---------- the sky follows the visitor's clock ---------- */
+(() => {
+  const sky = $("#sky");
+  const paint = () => {
+    const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+    // dawn 5-8 warm, day 8-17 pale blue, dusk 17-20 orange-violet, night none
+    let c = "#000", o = 0;
+    if (h >= 5 && h < 8) { c = "hsl(28 80% 45%)"; o = .35 * Math.sin((h - 5) / 3 * Math.PI); }
+    else if (h >= 8 && h < 17) { c = "hsl(205 60% 40%)"; o = .18 + .1 * Math.sin((h - 8) / 9 * Math.PI); }
+    else if (h >= 17 && h < 20.5) { c = "hsl(18 85% 42%)"; o = .4 * Math.sin((h - 17) / 3.5 * Math.PI) + .05; }
+    sky.style.setProperty("--sky-c", c); sky.style.setProperty("--sky-o", o.toFixed(2));
+    document.documentElement.dataset.daypart = h >= 5 && h < 8 ? "dawn" : h < 17 && h >= 8 ? "day" : h >= 17 && h < 20.5 ? "dusk" : "night";
+  };
+  paint(); setInterval(paint, 60000);
+})();
+
+/* ---------- studio pulse ---------- */
+(() => {
+  const list = $("#pulse-list"), ago = $("#pulse-ago");
+  const rel = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`; };
+  fetch("pulse.json", { cache: "no-store" }).then(r => r.json()).then(items => {
+    items.sort((a, b) => new Date(b.t) - new Date(a.t));
+    list.innerHTML = "";
+    for (const it of items.slice(0, 8)) {
+      const li = document.createElement("li"), tm = document.createElement("time");
+      const d = new Date(it.t); tm.dateTime = it.t;
+      tm.textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+      li.append(tm, document.createTextNode(it.what)); list.append(li);
+    }
+    const last = new Date(items[0].t).getTime();
+    const tick = () => { ago.textContent = `Last change ${rel(last)}`; };
+    tick(); setInterval(tick, 60000);
+  }).catch(() => {});
+})();
+
 /* ---------- toys ---------- */
 const col = (a, l = 62, al = 1) => `hsla(${a.hue},${a.sat ?? 70}%,${l}%,${al})`;
 const ink = (al = 1) => `rgba(244,244,241,${al})`;
@@ -211,6 +247,30 @@ function click(hi) {
 }
 
 const TOYS = {
+  cipher(a) {
+    const msg = "It wakes when you plug in.", glyphs = "∆◊○□×+=#%&@?!/<>";
+    let known = 0, last = 0;
+    return {
+      down() { known = Math.min(msg.length, known + 4 + Math.floor(Math.random() * 3)); last = performance.now(); },
+      draw(t) {
+        const { c, w, h } = clear(), cx = w / 2;
+        // battery that fills as the hint decodes
+        const bw = Math.min(w * .5, 260), bh = bw * .38, bx = cx - bw / 2, by = h * .2;
+        c.strokeStyle = col(a, 70); c.lineWidth = 2.5; c.beginPath(); c.roundRect(bx, by, bw, bh, 8); c.stroke();
+        c.fillStyle = col(a, 70); c.fillRect(bx + bw + 3, by + bh * .3, 8, bh * .4);
+        const k = known / msg.length;
+        const g = c.createLinearGradient(bx, 0, bx + bw, 0); g.addColorStop(0, col(a, 40)); g.addColorStop(1, col(a, 70));
+        c.fillStyle = g; c.fillRect(bx + 6, by + 6, (bw - 12) * k, bh - 12);
+        if (k >= 1) { const p = .5 + .5 * Math.sin(t * 6); c.fillStyle = col(a, 85, .15 + .2 * p); c.fillRect(bx + 6, by + 6, bw - 12, bh - 12); }
+        txt(c, `${Math.round(k * 100)}%`, cx, by + bh / 2, bh * .32, k > .5 ? "#120e02" : col(a, 80), 760);
+        // the hint, scrambled where still unknown
+        let out = "";
+        for (let i = 0; i < msg.length; i++) out += i < known || msg[i] === " " ? msg[i] : glyphs[(Math.floor(t * 14) + i * 7) % glyphs.length];
+        txt(c, out, cx, h * .7, Math.min(26, w / 18), k >= 1 ? col(a, 82) : ink(.85), 650);
+        if (k >= 1) txt(c, "More soon.", cx, h * .7 + 34, 13, ink(.5));
+      }
+    };
+  },
   coin(a) {
     let ang = 0, spin = 0, drag = null, flips = 0;
     return {

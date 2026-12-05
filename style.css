@@ -110,3 +110,22 @@ a{color:inherit}
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
 }
+
+/* the sky: follows the visitor's own clock */
+.sky{position:absolute;inset:0;pointer-events:none;opacity:var(--sky-o,0);background:radial-gradient(120% 70% at 70% 115%,var(--sky-c,#000) 0%,transparent 60%);transition:opacity 2s}
+
+/* studio pulse */
+.pulse{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.1rem 6vw;display:flex;gap:2rem;align-items:baseline;overflow:hidden}
+.pulse-now{margin:0;flex:none;font-size:var(--step-1);color:var(--paper);display:flex;align-items:center;gap:.6rem}
+.pulse-beat{width:.55rem;height:.55rem;border-radius:50%;background:hsl(150 70% 55%);box-shadow:0 0 0 0 hsl(150 70% 55% / .6);animation:alive 2.4s infinite}
+@keyframes alive{0%{box-shadow:0 0 0 0 hsl(150 70% 55% / .55)}70%{box-shadow:0 0 0 .7rem hsl(150 70% 55% / 0)}100%{box-shadow:0 0 0 0 hsl(150 70% 55% / 0)}}
+.pulse-list{list-style:none;margin:0;padding:0;display:flex;gap:2.2rem;overflow-x:auto;scrollbar-width:none;font-size:var(--step-1);color:var(--mute);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.pulse-list::-webkit-scrollbar{display:none}
+.pulse-list li{flex:none;white-space:nowrap}
+.pulse-list time{color:var(--paper);margin-right:.5rem}
+@media (max-width:760px){.pulse{flex-direction:column;gap:.6rem}.pulse-list{flex-direction:column;gap:.4rem;mask-image:none}.pulse-list li{white-space:normal}.pulse-list li:nth-child(n+4){display:none}}
+
+/* element 19 */
+.el.mystery{border-style:dashed;background:#0a0906}
+.el.mystery .el-sym{background:linear-gradient(100deg,#6b5a2a 20%,#f5d77a 45%,#6b5a2a 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3.2s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-130% 0}}

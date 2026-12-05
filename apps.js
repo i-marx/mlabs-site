@@ -56,5 +56,8 @@ window.MLABS_APPS = [
    price:"Free to use", toy:"house", tryText:"Drag to change the house."},
   {id:"septikai", sym:"Se", name:"septikai.lt", hue:160, fam:"Websites", web:true, status:"soon",
    what:"Find the right wastewater system for your home: put it on your plot and see the price before you call an installer.",
-   price:"Free to use", toy:"septic", tryText:"Drag the tank around the plot."}
+   price:"Free to use", toy:"septic", tryText:"Drag the tank around the plot."},
+  {id:"next", sym:"?", name:"Element 19", hue:48, fam:"In the lab", mystery:true, status:"soon",
+   what:"Something new is in the lab. Nobody has seen it yet.",
+   price:"Not yet", toy:"cipher", tryText:"Tap to decode the hint."}
 ];
