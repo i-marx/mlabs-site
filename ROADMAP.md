@@ -12,13 +12,12 @@ A periodic table of m.labs apps. Black and white, Bricolage Grotesque, each app'
 ## Waiting
 - DNS records are in at Hostinger (Dec 5, 09:30: A @ to 185.199.108-111.153, CNAME www to i-marx.github.io; mail records kept). mlabs.lt itself is still "Registruojama" (registering) at Hostinger and NXDOMAIN at the .lt registry as of 12:00, so nothing resolves yet. Re-check each round; once it resolves, tick Enforce HTTPS.
 
-## Direction (Marius, Dec 5 13:40)
-The site should be the most inventive thing m.labs makes: full of real tools and surprises, showing what a website can do. Rule: every tool runs in the browser (nothing uploaded, same promise as the apps) and ends in a link to the matching app. Dashboard: mlabs.lt/hq opens the private Claude dashboard (done Dec 5); the data never goes on the public site.
+## Direction (Marius, Dec 5)
+No dashboard on the site at all. No plain utility tools (QR maker, scanner, weather, invoices, teleprompter): they don't fit visually. The site must feel like cutting-edge innovation, never a gimmick: future, design, function, aesthetics, graphics, out-of-the-box thinking, determination, fun, interest, mystery. Show that work never stops. Marius wants to see ideas before they go live: build each big piece as a preview first, publish it as a private artifact, and wait for his OK before it goes to mlabs.lt.
 
 ## Next
-0. The Lab: free in-browser versions of each app at /<app>/ (QR maker, online metronome and tuner with the mic, teleprompter, invoice maker with VIES check, "can I fly today", "tonight's sky", PDF scanner with the camera, focus timer). One per round, Qodra and Tonaro first (biggest search demand). Each page: the tool, short how-to, "get the app" link, its own share image.
-0b. Keyboard mode: type anywhere on the home page and it works like m-, a text launcher that jumps to apps and tools.
-0c. Lab notes: /notes, an auto-built changelog of what the studio shipped (from the dashboard), so the site is alive every week.
+0. Preview for Marius: (a) element 16, an unknown "?" square at the end of the table that hints at the next app and opens a small riddle; (b) the studio pulse, a live strip of what shipped this week drawn from the dashboard; (c) the page follows the real sun for the visitor's time zone (light at noon, deep night at night), Terra's idea applied to the whole site. Show all three as one private preview, then ship what he likes.
+
 1. Once mlabs.lt resolves: tick Enforce HTTPS in GitHub Pages settings.
 2. Privacy pages for every other app (sources found in Play Console: Zenataro, Qodra, Tonaro, Vocra, Tremo are Google Docs in Marius's Drive, m. and m- share a Drive PDF, Terra is i-marx.github.io/TerraLive/privacy.html; read them in Chrome, not by download) (Terra, m., m-, Tremo, Vocra, Zenataro, Kvitra, Qodra, Tonaro) ported from their Google Docs, with hello@mlabs.lt. Then product chats switch Play Console privacy URLs to mlabs.lt.
 3. An app page per app at /<app>/ with the Play link.
