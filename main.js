@@ -120,7 +120,7 @@ grid.after(key);
 
 // privacy links in the footer
 const pl = $("#privacy-links");
-APPS.filter(a => ["zenataro", "siderel", "aerivo", "docra", "billeva"].includes(a.id)).forEach(a => {
+APPS.filter(a => ["terra", "m-dot", "m-dash", "tremo", "vocra", "zenataro", "qodra", "tonaro", "siderel", "aerivo", "docra", "billeva"].includes(a.id)).forEach(a => {
   const li = document.createElement("li");
   li.innerHTML = `<a href="${a.id}/privacy/">${a.name}</a>`; pl.append(li);
 });
