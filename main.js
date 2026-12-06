@@ -36,8 +36,19 @@ let nextBeat = performance.now();
   const back = Math.hypot(innerWidth, innerHeight) / speed * 1000;
   for (let t = nextBeat - back; t < nextBeat; t += 2100) beats.push({ t, v: speed });
 })();
+// Easter egg: once a beat is set, the tab's favicon dot blinks with it.
+const fav = document.querySelector('link[rel="icon"]'), favRest = fav ? fav.href : "";
+const favSvg = (c, r) => "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#000"/><text x="9" y="46" font-family="system-ui,sans-serif" font-weight="800" font-size="40" fill="#f4f4f1">m</text><circle cx="50" cy="42" r="' + r + '" fill="' + c + '"/></svg>');
+const favOn = favSvg("hsl(318,80%,72%)", 8), favAcc = favSvg("#f4f4f1", 9);
+let favT = 0;
+function blinkFav(accent) {
+  if (!fav || pattern.length < 2) return;
+  fav.href = accent ? favAcc : favOn; clearTimeout(favT);
+  favT = setTimeout(() => { fav.href = favRest; }, 140);
+}
 function beat(t, loud, accent) {
   beats.push({ t, v: speed, loud, accent });
+  if (performance.now() - t < 200) blinkFav(accent);
   if (loud) { click(accent); dot.classList.remove("hit"); void dot.offsetWidth; dot.classList.add("hit"); }
 }
 function onDot(e) {
