@@ -187,10 +187,18 @@ $("#spec-close").addEventListener("click", () => spec.close());
 addEventListener("keydown", e => {
   if (e.key === "Escape" && spec.app) return spec.close();
   const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-  if (typing || e.metaKey || e.ctrlKey || e.altKey || e.repeat || (e.key !== "s" && e.key !== "S")) return;
-  let i; do { i = Math.floor(Math.random() * APPS.length); } while (APPS.length > 1 && APPS[i] === spec.app);
-  spec.open(APPS[i], grid.children[i]); S.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (typing || e.metaKey || e.ctrlKey || e.altKey || e.repeat || !/^[a-z]$/i.test(e.key)) return;
+  // Easter eggs: type an app's name anywhere (terra, tremo, siderel...) and its element opens; a lone S shuffles.
+  const now = performance.now();
+  if (now - typed.t > 1500) typed.s = "";
+  typed.s = (typed.s + e.key.toLowerCase()).slice(-12); typed.t = now;
+  clearTimeout(typed.h);
+  const hit = APPS.findIndex(a => { const n = String(a.name || "").toLowerCase().replace(/[^a-z]/g, ""); return n.length >= 4 && typed.s.endsWith(n); });
+  if (hit >= 0) { typed.s = ""; return show(hit); }
+  if (typed.s === "s") typed.h = setTimeout(() => { if (typed.s !== "s") return; typed.s = ""; let i; do { i = Math.floor(Math.random() * APPS.length); } while (APPS.length > 1 && APPS[i] === spec.app); show(i); }, 600);
 });
+const typed = { s: "", t: 0, h: 0 };
+function show(i) { spec.open(APPS[i], grid.children[i]); S.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
 const P = spec.ptr;
 function pt(e) { const b = sc.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
 sc.addEventListener("pointermove", e => {
