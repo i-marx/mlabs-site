@@ -111,23 +111,29 @@ function drawHero(now) {
 }
 requestAnimationFrame(drawHero);
 
-/* ---------- the table ---------- */
-const grid = $("#elements");
+/* ---------- the apps: a shelf of rendered icons, websites as a quiet list ---------- */
+const grid = $("#elements"), webList = $("#websites");
+const ICON = id => "icons/" + id + ".webp";
+const tiles = [];
 APPS.forEach((a, i) => {
   const b = document.createElement("button");
-  b.className = "el" + (a.mystery ? " mystery" : ""); b.type = "button"; b.setAttribute("role", "listitem");
+  b.type = "button"; b.setAttribute("role", "listitem");
   b.style.setProperty("--h", a.hue); b.style.setProperty("--s", (a.sat ?? 62) + "%");
   b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "specimen");
-  const st = a.mystery ? "In the lab" : a.web ? (a.status === "live" ? "Live website" : "Website, coming soon") : { live: "On Google Play", test: "In testing", soon: "Coming soon" }[a.status];
+  const st = a.mystery ? "In the lab" : a.web ? (a.status === "live" ? "Live" : "Soon") : { live: "On Google Play", test: "In testing", soon: "Coming soon" }[a.status];
   b.setAttribute("aria-label", `${a.name}, ${st}`);
-  b.innerHTML = `<span class="el-glow"></span><span class="el-num">${i + 1}</span><span class="el-state ${a.status}"></span><span class="el-sym">${a.sym}</span><span class="el-name">${a.name}</span>`;
+  if (a.web) {
+    b.className = "site";
+    b.innerHTML = `<span class="site-name">${a.name}</span><span class="site-what">${a.short || ""}</span><span class="site-st ${a.status}">${st}</span>`;
+    webList.append(b);
+  } else {
+    b.className = "app" + (a.mystery ? " mystery" : "");
+    b.innerHTML = `<span class="app-ico"><img src="${ICON(a.id)}" alt="" width="256" height="256" loading="lazy" decoding="async"></span><span class="app-name">${a.mystery ? "?" : a.name}</span><span class="app-st ${a.status}">${st}</span>`;
+    grid.append(b);
+  }
   b.addEventListener("click", () => spec.app === a ? spec.close() : spec.open(a, b));
-  grid.append(b);
+  tiles[i] = b;
 });
-const key = document.createElement("ul");
-key.className = "state-key";
-key.innerHTML = `<li><span class="live"></span>On Google Play</li><li><span></span>In testing</li><li><span class="soon"></span>Coming soon</li>`;
-grid.after(key);
 
 // privacy links in the footer
 const pl = $("#privacy-links");
@@ -143,9 +149,14 @@ const spec = {
   open(a, btn) {
     if (this.btn) this.btn.setAttribute("aria-expanded", "false");
     this.app = a; this.btn = btn; btn.setAttribute("aria-expanded", "true");
+    { // open the panel right under the tapped row, so it never lands far away on a phone
+      let end = btn;
+      while (end.nextElementSibling && end.nextElementSibling !== S && end.nextElementSibling.offsetTop === btn.offsetTop) end = end.nextElementSibling;
+      if (end.nextElementSibling !== S) end.after(S);
+    }
     S.hidden = false; S.style.setProperty("--h", a.hue); S.style.setProperty("--s", (a.sat ?? 62) + "%");
     S.style.animation = "none"; S.offsetHeight; S.style.animation = "";
-    $("#spec-symbol").textContent = `${APPS.indexOf(a) + 1}  ${a.sym}  ${a.fam}`;
+    $("#spec-symbol").textContent = a.fam;
     $("#spec-name").textContent = a.name;
     try { history.replaceState(null, "", "#" + a.id); } catch (e) {}
     $("#spec-what").textContent = a.what;
@@ -198,7 +209,7 @@ addEventListener("keydown", e => {
   if (typed.s === "s") typed.h = setTimeout(() => { if (typed.s !== "s") return; typed.s = ""; let i; do { i = Math.floor(Math.random() * APPS.length); } while (APPS.length > 1 && APPS[i] === spec.app); show(i); }, 600);
 });
 const typed = { s: "", t: 0, h: 0 };
-function show(i) { spec.open(APPS[i], grid.children[i]); S.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+function show(i) { spec.open(APPS[i], tiles[i]); S.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
 const P = spec.ptr;
 function pt(e) { const b = sc.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; }
 sc.addEventListener("pointermove", e => {
@@ -213,7 +224,7 @@ sin.addEventListener("input", () => spec.toy?.text?.(sin.value));
 
 function fromHash() {
   const id = decodeURIComponent(location.hash.slice(1)), i = APPS.findIndex(a => a.id === id);
-  if (i >= 0 && spec.app !== APPS[i]) { spec.open(APPS[i], grid.children[i]); S.scrollIntoView({ block: "center" }); }
+  if (i >= 0 && spec.app !== APPS[i]) { spec.open(APPS[i], tiles[i]); S.scrollIntoView({ block: "center" }); }
 }
 addEventListener("hashchange", fromHash);
 setTimeout(fromHash, 60);
