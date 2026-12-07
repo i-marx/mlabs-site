@@ -8,7 +8,18 @@
   const R = (app, tryText, spots) => ({ idle: `rec/${app}/idle.mp4`, poster: `rec/${app}/poster.jpg`, aspect: A, tryText, spots });
   const S = (label, app, clip, x, y, w, h, sfx) => ({ label, clip: `rec/${app}/${clip}.mp4`, x, y, w, h, sfx });
   const buzz = t => ({ buzz: t });
+  const W = 390 / 844; // websites, recorded in a phone browser
+  const RW = (app, tryText, spots) => ({ idle: `rec/${app}/idle.mp4`, poster: `rec/${app}/poster.jpg`, aspect: W, tryText, spots });
   const RECS = window.MLABS_RECS || {
+    gramcoin: RW("gramcoin", "This is the real site. Tap Buy Gram, or scroll the page.", [
+      S("Open Buy Gram", "gramcoin", "buy", .03, .56, .94, .06),
+      S("Scroll the page", "gramcoin", "scroll", .03, .7, .94, .28)]),
+    pasistatyk: RW("pasistatyk", "This is the real site. Tap Maketas, or scroll the page.", [
+      S("Open Maketas", "pasistatyk", "maketas", .02, .055, .2, .05),
+      S("Scroll the page", "pasistatyk", "scroll", .03, .26, .94, .2)]),
+    septikai: RW("septikai", "This is the real site. Tap Po žeme to see underground, or zoom with +.", [
+      S("Show underground", "septikai", "under", .76, .225, .18, .045),
+      S("Zoom in", "septikai", "zoom", .83, .395, .12, .055)]),
     terra: R("terra", "This is the real wallpaper. Tap the Earth to open Terra.", [
       S("Open Terra", "terra", "open", .1, .3, .8, .5)]),
     "m-dot": R("mdot", "This is the real launcher. Tap to open the app drawer.", [
