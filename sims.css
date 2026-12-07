@@ -398,3 +398,10 @@
 .nx small{color:#8a7a3a}
 .nx.lit .nx-code{color:#fff;text-shadow:0 0 18px #f5d77a}
 @media (prefers-reduced-motion:reduce){.scr *{animation:none!important;transition:none!important}}
+
+/* real recordings: video fills the screen, no player chrome */
+.scr.rec { background: #000; }
+.scr.rec .rec-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.scr.rec .rec-v[hidden] { display: none; }
+.scr.rec .rec-spot { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; border-radius: 18px; z-index: 2; }
+.scr.rec .rec-spot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

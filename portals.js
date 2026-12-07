@@ -17,7 +17,8 @@ function mount(frame, a, demo) {
   fit();
   const ro = new ResizeObserver(fit); ro.observe(frame);
   const ctl = makeCtl(scr, demo);
-  try { (SIMS[a.sim || a.id] || SIMS.next)(scr, ctl); } catch (e) { console.warn(a.id, e); }
+  const rec = window.MLABS_REC && window.MLABS_REC.RECS[a.id];
+  try { rec ? window.MLABS_REC.play(scr, ctl, rec) : (SIMS[a.sim || a.id] || SIMS.next)(scr, ctl); } catch (e) { console.warn(a.id, e); }
   return { ctl, scr, stop() { ctl.stop(); ctl.onStop && ctl.onStop(); ro.disconnect(); scr.remove(); } };
 }
 
