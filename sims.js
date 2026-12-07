@@ -438,7 +438,7 @@ SIMS.siderel = (s, ctl) => {
   const proj = (ra, de) => {
     let dx = ((ra - az + 540) % 360) - 180; const dy = de - alt;
     if (Math.abs(dx) > 30 || Math.abs(dy) > 62) return null;
-    return [W / 2 + dx * 6.5, H / 2 - dy * 6.5];
+    return [W / 2 - dx * 6.5, H / 2 - dy * 6.5];
   };
   ctl.loop((dt, t) => {
     if (ctl.demo) az = (az + dt * 3) % 360;
@@ -460,7 +460,7 @@ SIMS.siderel = (s, ctl) => {
   if (!ctl.demo) {
     c.style.touchAction = "none"; c.style.cursor = "grab";
     c.addEventListener("pointerdown", e => { c.setPointerCapture(e.pointerId); dragP = pos(s, e); });
-    c.addEventListener("pointermove", e => { if (!dragP) return; const p = pos(s, e); az = (az - (p[0] - dragP[0]) / 6.5 + 360) % 360; alt = Math.max(-20, Math.min(80, alt + (p[1] - dragP[1]) / 6.5)); dragP = p; });
+    c.addEventListener("pointermove", e => { if (!dragP) return; const p = pos(s, e); az = (az + (p[0] - dragP[0]) / 6.5 + 360) % 360; alt = Math.max(-20, Math.min(80, alt + (p[1] - dragP[1]) / 6.5)); dragP = p; });
     c.addEventListener("pointerup", () => dragP = null);
   }
 };
