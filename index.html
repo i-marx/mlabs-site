@@ -19,6 +19,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sims.css">
 </head>
 <body>
 <a class="skip" href="#table">Skip to the apps</a>
@@ -42,29 +43,16 @@
     <p class="pulse-now"><span class="pulse-beat" aria-hidden="true"></span><span id="pulse-ago">The lab is open</span></p>
     <ol class="pulse-list" id="pulse-list"></ol>
   </section>
-  <section class="table-wrap" id="table" aria-labelledby="table-title">
-    <div class="table-head">
-      <h2 id="table-title">Apps</h2>
-      <p class="table-intro">Tap one to try it here.</p>
+  <section class="apps" id="table" aria-labelledby="apps-title">
+    <div class="apps-head">
+      <h2 id="apps-title">Apps</h2>
+      <p>Every app below is running right now. Tap one to use it.</p>
     </div>
-    <div class="shelf" id="elements" role="list"></div>
-    <h2 class="sites-title">Websites</h2>
-    <div class="sites" id="websites" role="list"></div>
-    <section class="specimen" id="specimen" aria-live="polite" hidden>
-      <div class="spec-stage">
-        <canvas id="spec-canvas" aria-hidden="true"></canvas>
-        <input class="spec-input" id="spec-input" type="text" maxlength="40" autocomplete="off" hidden>
-        <p class="spec-try" id="spec-try"></p>
-      </div>
-      <div class="spec-text">
-        <p class="spec-symbol" id="spec-symbol"></p>
-        <h3 id="spec-name"></h3>
-        <p class="spec-what" id="spec-what"></p>
-        <dl class="spec-facts" id="spec-facts"></dl>
-        <p class="spec-cta" id="spec-cta"></p>
-        <button class="spec-close" id="spec-close" type="button">Close</button>
-      </div>
-    </section>
+    <div class="portals" id="portals"></div>
+    <div class="apps-head sites-head">
+      <h2>Websites</h2>
+    </div>
+    <div class="portals sites" id="site-portals"></div>
   </section>
 </main>
 
@@ -80,8 +68,27 @@
   <p class="foot-mark">m.labs, Lithuania</p>
 </footer>
 
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-name" hidden>
+  <div class="m-back"></div>
+  <div class="m-stage">
+    <div class="device m-device" id="m-device"><span class="device-bar"><i></i><i></i><i></i><em id="m-url"></em></span><span class="frame" id="m-frame"></span></div>
+  </div>
+  <div class="m-info">
+    <p class="m-fam" id="m-fam"></p>
+    <h3 id="m-name"></h3>
+    <p class="m-what" id="m-what"></p>
+    <p class="m-try" id="m-try"></p>
+    <dl class="m-facts" id="m-facts"></dl>
+    <p class="m-cta" id="m-cta"></p>
+    <div class="m-nav"><button type="button" id="m-prev" aria-label="Previous app">←</button><span id="m-count"></span><button type="button" id="m-next" aria-label="Next app">→</button></div>
+  </div>
+  <button class="m-close" id="m-close" type="button" aria-label="Close">Close</button>
+</div>
 <script src="guard.js"></script>
 <script src="apps.js"></script>
 <script src="main.js"></script>
+<script src="sims.js"></script>
+<script src="portals.js"></script>
 </body>
 </html>
