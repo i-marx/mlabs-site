@@ -62,9 +62,11 @@ const modal = {
     $("#m-url").textContent = a.web ? (a.url || "https://" + a.name).replace("https://", "") : "";
     $("#m-fam").textContent = a.fam;
     $("#m-name").textContent = a.mystery ? "Element 19" : a.name;
-    $("#m-what").textContent = a.what;
+    const st = (window.MLABS_STORY || {})[a.id]; $(".m-info").scrollTop = 0;
+    $("#m-what").textContent = st ? st.story : a.what;
+    { const ul = $("#m-feats"); ul.replaceChildren(); (st ? st.feats : []).forEach(f => { const li = document.createElement("li"); li.textContent = f; ul.append(li); }); ul.hidden = !st; }
     { const rec = window.MLABS_REC && window.MLABS_REC.RECS[a.id]; $("#m-try").textContent = (rec && rec.tryText) || a.tryText || ""; }
-    $("#m-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${status(a)}</dd>${a.web || a.mystery ? "" : "<dt>Ads</dt><dd>None, ever</dd><dt>Account</dt><dd>Not needed</dd>"}`;
+    $("#m-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${status(a)}</dd>${st ? `<dt>Made for</dt><dd>${st.who}</dd><dt>Languages</dt><dd>${st.langs}</dd>` : ""}${a.web || a.mystery ? "" : "<dt>Ads</dt><dd>None, ever</dd><dt>Account</dt><dd>Not needed</dd>"}`;
     const play = a.play || (a.status === "live" && a.pkg ? `https://play.google.com/store/apps/details?id=${a.pkg}` : "");
     const btns = [];
     if (play) btns.push(`<a class="btn" href="${play}" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>`);

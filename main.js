@@ -25,7 +25,7 @@ hero.addEventListener("pointerdown", e => {
   addSource(e.clientX - b.left, e.clientY - b.top, APPS[Math.floor(Math.random() * APPS.length)].hue);
   $("#hint").classList.add("gone");
 });
-addEventListener("resize", () => { H = fit(rc); if (spec.app) spec.size(); });
+addEventListener("resize", () => { H = fit(rc); });
 new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; if (heroOn) requestAnimationFrame(drawHero); }).observe(hero);
 
 // Beats: every ring that leaves the dot. pattern = gaps in seconds, looped. v = ring speed px/s.
@@ -155,3 +155,14 @@ requestAnimationFrame(drawHero);
   }).catch(() => {});
 })();
 })();
+
+// studio numbers, counted from the app list so they never go stale
+{
+  const dl = document.querySelector("#about-nums");
+  if (dl) {
+    const L = window.MLABS_APPS, apps = L.filter(a => !a.web && !a.mystery), sites = L.filter(a => a.web);
+    const n = [[apps.length, "apps made"], [apps.filter(a => a.status === "live").length, "on Google Play now"],
+      [apps.filter(a => a.status === "test").length, "in closed testing"], [sites.length, "websites"], [15, "languages in most apps"], [0, "ads, anywhere"]];
+    dl.innerHTML = n.map(([v, l]) => `<div><dt>${v}</dt><dd>${l}</dd></div>`).join("");
+  }
+}
