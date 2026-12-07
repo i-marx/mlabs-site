@@ -4,6 +4,7 @@
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(pointer: fine)").matches;
 const APPS = window.MLABS_APPS || [];
+const S = (n, o) => window.MLABS_SND && window.MLABS_SND.play(n, o);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const ptr = { x: innerWidth / 2, y: innerHeight / 2, tx: innerWidth / 2, ty: innerHeight / 2, down: 0 };
 addEventListener("pointermove", e => { ptr.tx = e.clientX; ptr.ty = e.clientY; }, { passive: true });
@@ -67,7 +68,7 @@ void main(){
     }
     requestAnimationFrame(frame);
     if (reduce) addEventListener("scroll", () => requestAnimationFrame(frame), { passive: true });
-    window.MLABS_FX = { setHue: v => { hueGoal = v; } };
+    window.MLABS_FX = { setHue: v => { hueGoal = v; }, hue: () => hueNow };
   }
 }
 if (!bgOn) bg.classList.add("off");
@@ -187,7 +188,7 @@ if (!reduce) {
     const dt = e.querySelector && e.querySelector(":scope > dt");
     if (dt && /^\d+$/.test(dt.textContent)) {
       const to = +dt.textContent, t0 = performance.now();
-      const tick = n => { const k = Math.min(1, (n - t0) / 1100), v = Math.round(to * (1 - Math.pow(1 - k, 3))); dt.textContent = v; if (k < 1) requestAnimationFrame(tick); };
+      const tick = n => { const k = Math.min(1, (n - t0) / 1100), v = Math.round(to * (1 - Math.pow(1 - k, 3))); if (dt.textContent !== String(v) && v % Math.max(1, Math.ceil(to / 8)) === 0) S("count"); dt.textContent = v; if (k < 1) requestAnimationFrame(tick); };
       dt.textContent = "0"; requestAnimationFrame(tick);
     }
   }), { threshold: .12 });
@@ -198,7 +199,7 @@ if (!reduce) {
 // Tremo: shake your phone and the screen becomes a torch for a moment
 let shakes = [], lastA = null;
 const torch = () => {
-  const f = document.createElement("div"); f.className = "fx-torch"; document.body.append(f);
+  S("torch"); const f = document.createElement("div"); f.className = "fx-torch"; document.body.append(f);
   navigator.vibrate && navigator.vibrate([40, 60, 40]);
   setTimeout(() => f.remove(), 1600);
 };
@@ -224,9 +225,9 @@ function lock() {
   holdT = 0; if ($(".fx-lock")) return;
   const L = document.createElement("div"); L.className = "fx-lock"; L.setAttribute("role", "status");
   L.innerHTML = `<div class="fx-lock-card glass glass-deep"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="fx-ring" cx="60" cy="60" r="52"/></svg><b>10</b><p>Focus. This page is locked.</p><small>Zenataro does this to your whole phone.</small></div>`;
-  document.body.append(L); requestAnimationFrame(() => L.classList.add("on"));
+  document.body.append(L); requestAnimationFrame(() => L.classList.add("on")); S("lock");
   let n = 10; const b = L.querySelector("b");
-  const iv = setInterval(() => { n--; b.textContent = n; if (n <= 0) { clearInterval(iv); L.classList.remove("on"); setTimeout(() => L.remove(), 600); } }, 1000);
+  const iv = setInterval(() => { n--; b.textContent = n; S(n > 0 ? "second" : "unlock", { last: n <= 3 }); if (n <= 0) { clearInterval(iv); L.classList.remove("on"); setTimeout(() => L.remove(), 600); } }, 1000);
 }
 // keys: "shake" lights the torch, "focus" locks, "aurora" spins the colours
 let typed = "";
@@ -236,6 +237,6 @@ addEventListener("keydown", e => {
   typed = (typed + e.key.toLowerCase()).slice(-8);
   if (typed.endsWith("shake")) { typed = ""; torch(); }
   else if (typed.endsWith("focus")) { typed = ""; lock(); }
-  else if (typed.endsWith("aurora")) { typed = ""; let k = 0; const sp = setInterval(() => { hueGoal = (hueGoal + 40) % 360; if (++k > 18) clearInterval(sp); }, 160); }
+  else if (typed.endsWith("aurora")) { typed = ""; S("aurora"); let k = 0; const sp = setInterval(() => { hueGoal = (hueGoal + 40) % 360; if (++k > 18) clearInterval(sp); }, 160); }
 });
 })();

@@ -81,3 +81,17 @@
 .fx-lock small{color:var(--mute)}
 
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}.fx .portal.tilt .device{transform:none}}
+
+/* sound switch */
+.fx-sound{position:fixed;z-index:41;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.55rem;padding:.55rem .95rem .55rem .8rem;border-radius:999px;color:var(--paper);font:inherit;font-size:var(--step-1);cursor:pointer;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.fx-sound:hover{transform:translateY(-2px)}
+.fx-sound:active{transform:scale(.95)}
+.fx-eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.fx-eq i{width:3px;height:100%;border-radius:2px;background:linear-gradient(180deg,hsl(318 80% 72%),hsl(200 90% 65%));transform-origin:50% 100%;animation:fxEq 1s ease-in-out infinite}
+.fx-eq i:nth-child(2){animation-delay:-.3s;animation-duration:.8s}
+.fx-eq i:nth-child(3){animation-delay:-.6s;animation-duration:1.2s}
+.fx-eq i:nth-child(4){animation-delay:-.15s;animation-duration:.9s}
+@keyframes fxEq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.fx-sound.mute .fx-eq i{animation:none;transform:scaleY(.2);background:var(--mute)}
+.fx-sound.mute .fx-sl{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.fx-eq i{animation:none;transform:scaleY(.6)}}
