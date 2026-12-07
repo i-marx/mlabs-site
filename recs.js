@@ -4,16 +4,39 @@
    return to the idle loop. Every clip starts and ends on the idle frame,
    so the swap is invisible. An app with no entry keeps its drawn sim. */
 (() => {
-  const RECS = window.MLABS_RECS || {};
+  const A = 1280 / 2856; // recorded on the Pixel 10 Pro virtual phone
+  const spot = (label, clip, x, y, w, h) => ({ label, clip, x, y, w, h });
+  const RECS = window.MLABS_RECS || {
+    tremo: {
+      idle: "rec/tremo/idle.mp4", tryText: "This is the real app. Tap a gesture or Test your shake.", poster: "rec/tremo/poster.jpg", aspect: A,
+      spots: [
+        spot("Open Chop chop", "rec/tremo/chop.mp4", .05, .484, .9, .067),
+        spot("Open Flip to sleep", "rec/tremo/flip.mp4", .05, .643, .9, .067),
+        spot("Open Test your shake", "rec/tremo/test.mp4", .05, .85, .9, .067),
+      ],
+    },
+    kvitra: {
+      idle: "rec/kvitra/idle.mp4", tryText: "This is the real app. Tap the invoice, Nauja sąskaita or Apžvalga.", poster: "rec/kvitra/poster.jpg", aspect: A,
+      spots: [
+        spot("Open invoice KV-0001", "rec/kvitra/invoice.mp4", .03, .287, .94, .081),
+        spot("New invoice", "rec/kvitra/new.mp4", .56, .812, .4, .058),
+        spot("Open overview", "rec/kvitra/stats.mp4", .6, .897, .2, .072),
+      ],
+    },
+  };
 
   function play(scr, ctl, r) {
     scr.classList.add("rec");
+    const stage = document.createElement("div");
+    stage.className = "rec-stage";
+    stage.style.aspectRatio = String(r.aspect || 360 / 780);
+    scr.append(stage);
     const mk = () => {
       const v = document.createElement("video");
       v.muted = true; v.playsInline = true; v.preload = "auto";
       v.disablePictureInPicture = true;
       v.setAttribute("disableremoteplayback", ""); v.setAttribute("aria-hidden", "true");
-      v.className = "rec-v"; scr.append(v); return v;
+      v.className = "rec-v"; stage.append(v); return v;
     };
     const idle = mk(), clip = mk();
     clip.hidden = true;
@@ -39,7 +62,7 @@
       b.style.cssText = `left:${s.x * 100}%;top:${s.y * 100}%;width:${s.w * 100}%;height:${s.h * 100}%`;
       if (ctl.demo) b.tabIndex = -1;
       b.addEventListener("click", e => { if (ctl.demo) return; e.stopPropagation(); run(s); });
-      scr.append(b); return b;
+      stage.append(b); return b;
     });
 
     idle.play().catch(() => {});

@@ -63,7 +63,7 @@ const modal = {
     $("#m-fam").textContent = a.fam;
     $("#m-name").textContent = a.mystery ? "Element 19" : a.name;
     $("#m-what").textContent = a.what;
-    $("#m-try").textContent = a.tryText || "";
+    { const rec = window.MLABS_REC && window.MLABS_REC.RECS[a.id]; $("#m-try").textContent = (rec && rec.tryText) || a.tryText || ""; }
     $("#m-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${status(a)}</dd>${a.web || a.mystery ? "" : "<dt>Ads</dt><dd>None, ever</dd><dt>Account</dt><dd>Not needed</dd>"}`;
     const play = a.play || (a.status === "live" && a.pkg ? `https://play.google.com/store/apps/details?id=${a.pkg}` : "");
     const btns = [];
