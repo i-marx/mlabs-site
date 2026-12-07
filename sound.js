@@ -63,6 +63,38 @@ function hum(sec = 1.4) {
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .08); g.gain.setValueAtTime(.05, t + sec - .3); g.gain.exponentialRampToValueAtTime(.0001, t + sec);
   s.connect(f); f.connect(g); g.connect(o); s.start(t); s.stop(t + sec + .1);
 }
+function crtOff() {
+  const t = ctx.currentTime, o = out(.3);
+  const s = ctx.createOscillator(), g = ctx.createGain(); s.type = "sine"; s.frequency.setValueAtTime(15700, t); s.frequency.exponentialRampToValueAtTime(400, t + 1);
+  env(g, t, .01, .03, 1); s.connect(g); g.connect(o); s.start(t); s.stop(t + 1.1);
+  const n = noise(.3), f = ctx.createBiquadFilter(), gn = ctx.createGain(); f.type = "lowpass"; f.frequency.value = 900;
+  env(gn, t + .35, .005, .18, .25); n.connect(f); f.connect(gn); gn.connect(o); n.start(t + .35);
+  thud();
+}
+function crtOnS() {
+  const t = ctx.currentTime, o = out(.3), n = noise(.5), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type = "highpass"; f.frequency.value = 2000; env(g, t, .01, .08, .4); n.connect(f); f.connect(g); g.connect(o); n.start(t);
+  const s = ctx.createOscillator(), sg = ctx.createGain(); s.type = "sine"; s.frequency.value = 15600; env(sg, t, .2, .012, 1.2); s.connect(sg); sg.connect(o); s.start(t); s.stop(t + 1.5);
+}
+function rattle() {
+  const t = ctx.currentTime, s = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(), o = out(.15);
+  s.type = "sawtooth"; s.frequency.value = 160; f.type = "lowpass"; f.frequency.value = 650; env(g, t, .01, .09, .13);
+  s.connect(f); f.connect(g); g.connect(o); s.start(t); s.stop(t + .2);
+}
+function buzzLow() {
+  const t = ctx.currentTime, s = ctx.createOscillator(), g = ctx.createGain(), o = out(.2);
+  s.type = "square"; s.frequency.value = 110; env(g, t, .005, .07, .28); s.connect(g); g.connect(o); s.start(t); s.stop(t + .35);
+  const s2 = ctx.createOscillator(), g2 = ctx.createGain(); s2.type = "square"; s2.frequency.value = 104; env(g2, t + .12, .005, .06, .25); s2.connect(g2); g2.connect(o); s2.start(t + .12); s2.stop(t + .45);
+}
+function glitchS() {
+  const t = ctx.currentTime, o = out(.2);
+  for (let i = 0; i < 6; i++) {
+    const at = t + i * (.03 + Math.random() * .06), n = noise(.08), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = "bandpass"; f.frequency.value = 300 + Math.random() * 5000; f.Q.value = 8;
+    env(g, at, .002, .12 + Math.random() * .1, .05); n.connect(f); f.connect(g); g.connect(o); n.start(at);
+    if (i % 2) { const s = ctx.createOscillator(), sg = ctx.createGain(); s.type = "square"; s.frequency.value = 80 + Math.random() * 1500; env(sg, at, .002, .025, .05); s.connect(sg); sg.connect(o); s.start(at); s.stop(at + .08); }
+  }
+}
 function chord(root, vol = .06) { [0, 4, 7, 11, 14].forEach((iv, i) => setTimeout(() => ctx && bell(root + iv, vol, .75), i * 70)); }
 
 /* ---------- ambient pad: a slow chord in the key of the colour you are looking at ---------- */
@@ -146,7 +178,13 @@ const API = {
       lock: () => { thud(); },
       second: () => tick(o.last ? 84 : 79, .05),
       unlock: () => chord(64 + hueNote(), .06),
-      aurora: () => sparkle(14)
+      aurora: () => sparkle(14),
+      crt: () => { crtOff(); },
+      crtOn: () => { crtOnS(); },
+      flip: () => whoosh(true, .07),
+      shake: () => { [0, .15, .3, .45].forEach(d => setTimeout(() => ctx && rattle(), d * 1000)); },
+      deny: () => { buzzLow(); },
+      glitch: () => glitchS()
     }[name] || (() => {}))();
   }
 };
