@@ -22,18 +22,18 @@ function addSource(x, y, hue) { sources.push({ x, y, born: performance.now(), hu
 hero.addEventListener("pointerdown", e => {
   if (e.target === dot) return;
   const b = rc.getBoundingClientRect();
-  addSource(e.clientX - b.left, e.clientY - b.top, APPS[Math.floor(Math.random() * APPS.length)].hue);
+  addSource(e.clientX - b.left, e.clientY - b.top + scrollY, APPS[Math.floor(Math.random() * APPS.length)].hue);
   $("#hint").classList.add("gone");
 });
 addEventListener("resize", () => { H = fit(rc); });
-new IntersectionObserver(([en]) => { heroOn = en.isIntersecting; if (heroOn) requestAnimationFrame(drawHero); }).observe(hero);
+// the rings now cover the whole page, so they keep running while you scroll
 
 // Beats: every ring that leaves the dot. pattern = gaps in seconds, looped. v = ring speed px/s.
 const TONARO = 318;
 let pattern = [2.1], pi = 0, speed = 22, beats = [], loudUntil = 0, taps = [];
 let nextBeat = performance.now();
 (() => { // fill the screen with the resting rings at load
-  const back = Math.hypot(innerWidth, innerHeight) / speed * 1000;
+  const back = Math.hypot(innerWidth, document.documentElement.scrollHeight) / speed * 1000;
   for (let t = nextBeat - back; t < nextBeat; t += 2100) beats.push({ t, v: speed });
 })();
 // Easter egg: once a beat is set, the tab's favicon dot blinks with it.
@@ -75,7 +75,8 @@ dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") o
 
 function drawHero(now) {
   const { c, w, h } = H; c.clearRect(0, 0, w, h);
-  const d = dotPos(), maxR = Math.hypot(w, h);
+  const d = dotPos(), maxR = Math.hypot(Math.max(w - d.x, d.x), document.documentElement.scrollHeight - scrollY - d.y);
+  const near = Math.max(0, -d.y), far = Math.hypot(Math.max(w - d.x, d.x), h - d.y);
   // keep the rhythm going: audible for 15 s after the last tap, silent rings forever after
   let guard = 0;
   while (nextBeat <= now && guard++ < 64) {
@@ -85,8 +86,8 @@ function drawHero(now) {
   }
   beats = beats.filter(b => (now - b.t) / 1000 * b.v < maxR);
   for (const b of beats) {
-    const r = (now - b.t) / 1000 * b.v; if (r < 0) continue;
-    const fade = Math.max(0, 1 - r / (maxR * .7)); if (!fade) continue;
+    const r = (now - b.t) / 1000 * b.v; if (r < 0 || r < near || r > far) continue;
+    const fade = Math.max(.45, 1 - r / maxR);
     if (b.loud) {
       c.lineWidth = b.accent ? 2.5 : 1.8;
       c.strokeStyle = b.accent ? `hsla(${TONARO},80%,68%,${.85 * fade})` : `rgba(244,244,241,${.7 * fade})`;
@@ -104,10 +105,10 @@ function drawHero(now) {
       const r = age * 170 - k * 26; if (r <= 0) continue;
       const a = Math.max(0, .55 * (1 - age / 6) * (1 - k / 5));
       c.strokeStyle = `hsla(${s.hue},75%,62%,${a})`; c.lineWidth = 1.5;
-      c.beginPath(); c.arc(s.x, s.y, r, 0, 7); c.stroke();
+      c.beginPath(); c.arc(s.x, s.y - scrollY, r, 0, 7); c.stroke();
     }
   }
-  if (heroOn && (!reduce || now < loudUntil)) requestAnimationFrame(drawHero);
+  if (!reduce || now < loudUntil) requestAnimationFrame(drawHero);
 }
 requestAnimationFrame(drawHero);
 

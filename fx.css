@@ -96,6 +96,9 @@
 .fx-sound.mute .fx-sl{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.fx-eq i{animation:none;transform:scaleY(.6)}}
 
+/* the dot's rings run down the whole page */
+.hero-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+
 /* phones: compact sound switch, no overlap with the cards */
 @media (max-width:560px){
   .fx-sound{padding:0;width:46px;height:46px;justify-content:center;gap:0;right:12px;bottom:12px}

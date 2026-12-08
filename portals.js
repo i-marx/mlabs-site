@@ -19,6 +19,8 @@ function mount(frame, a, demo) {
   const ctl = makeCtl(scr, demo);
   const rec = window.MLABS_REC && window.MLABS_REC.RECS[a.id];
   try { rec ? window.MLABS_REC.play(scr, ctl, rec) : (SIMS[a.sim || a.id] || SIMS.next)(scr, ctl); } catch (e) { console.warn(a.id, e); }
+  const act = window.MLABS_ACTS && window.MLABS_ACTS[a.mystery ? "next" : a.id];
+  if (act) try { act({ scr, ctl, frame, device: frame.closest(".device"), demo, a }); } catch (e) { console.warn(a.id, e); }
   return { ctl, scr, stop() { ctl.stop(); ctl.onStop && ctl.onStop(); ro.disconnect(); scr.remove(); } };
 }
 
