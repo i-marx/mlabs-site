@@ -55,7 +55,10 @@ ACTS.tremo = ({ ctl, device, demo }) => {
     if (on) {
       S("torch");
       const r = back.getBoundingClientRect(), x = r.left + r.width * .3, y = r.top + r.height * .12;
-      pool = el("div", "torch-pool"); pool.style.setProperty("--x", x + "px"); pool.style.setProperty("--y", y + "px");
+      pool = el("div", "torch-pool");
+      // the light rides with the phone: follow its flash every frame while it is on
+      const p0 = pool, follow = () => { if (pool !== p0) return; const q = back.getBoundingClientRect(); p0.style.left = (q.left + q.width * .58) + "px"; p0.style.top = (q.top + q.height * .07) + "px"; requestAnimationFrame(follow); };
+      follow();
       document.body.append(pool); requestAnimationFrame(() => pool && pool.classList.add("on"));
       document.querySelectorAll(".portal .device, #m-device").forEach(d => {
         if (d === device) return;
