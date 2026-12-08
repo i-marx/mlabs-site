@@ -30,7 +30,7 @@ addEventListener("resize", () => { H = fit(rc); });
 
 // Beats: every ring that leaves the dot. pattern = gaps in seconds, looped. v = ring speed px/s.
 const TONARO = 318;
-let pattern = [2.1], pi = 0, speed = 22, beats = [], loudUntil = 0, taps = [];
+let pattern = [2.1], pi = 0, speed = reduce ? 15 : 22, beats = [], loudUntil = 0, taps = [];
 let nextBeat = performance.now();
 (() => { // fill the screen with the resting rings at load
   const back = Math.hypot(innerWidth, document.documentElement.scrollHeight) / speed * 1000;
@@ -68,7 +68,7 @@ function onDot(e) {
     nextBeat = now + pattern[0] * 1000;
     loudUntil = now + 15000;
   }
-  if (reduce) requestAnimationFrame(drawHero);
+  // (one draw loop runs all the time, see the end of drawHero)
 }
 dot.addEventListener("pointerdown", onDot);
 dot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") onDot(e); });
@@ -108,7 +108,7 @@ function drawHero(now) {
       c.beginPath(); c.arc(s.x, s.y - scrollY, r, 0, 7); c.stroke();
     }
   }
-  if (!reduce || now < loudUntil) requestAnimationFrame(drawHero);
+  requestAnimationFrame(drawHero);  // the rings are the page's heartbeat: they keep moving even with reduced motion on, just slower
 }
 requestAnimationFrame(drawHero);
 

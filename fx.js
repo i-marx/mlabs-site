@@ -60,14 +60,13 @@ void main(){
     document.addEventListener("visibilitychange", () => { vis = !document.hidden; if (vis) requestAnimationFrame(frame); });
     function frame(now) {
       let d = ((hueGoal - hueNow + 540) % 360) - 180; hueNow = (hueNow + d * .02 + 360) % 360;
-      gl.uniform2f(uR, bg.width, bg.height); gl.uniform1f(uT, reduce ? 40 : (now - t0) / 1000);
+      gl.uniform2f(uR, bg.width, bg.height); gl.uniform1f(uT, (now - t0) / 1000 * (reduce ? .5 : 1));
       gl.uniform2f(uM, ptr.x * scale, (innerHeight - ptr.y) * scale); gl.uniform1f(uH, hueNow);
       gl.uniform1f(uS, scrollY / innerHeight);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (vis && !reduce) requestAnimationFrame(frame);
+      if (vis) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    if (reduce) addEventListener("scroll", () => requestAnimationFrame(frame), { passive: true });
     window.MLABS_FX = { setHue: v => { hueGoal = v; }, hue: () => hueNow };
   }
 }
@@ -115,7 +114,7 @@ addEventListener("scroll", () => {
 
 /* ---------- 4. the word "labs" is made of particles ---------- */
 const labs = $(".logo-labs");
-if (labs && !reduce) {
+if (labs) {
   const cv = document.createElement("canvas"); cv.className = "fx-labs"; cv.setAttribute("aria-hidden", "true");
   $(".hero").append(cv);
   const c = cv.getContext("2d"); let P = [], W = 0, Hh = 0, ox = 0, oy = 0, DPR = Math.min(devicePixelRatio || 1, 2), on = true, burst = 0;
