@@ -20,8 +20,7 @@
     septikai: RW("septikai", "This is the real site. Tap Po žeme to see underground, or zoom with +.", [
       S("Show underground", "septikai", "under", .76, .225, .18, .045),
       S("Zoom in", "septikai", "zoom", .83, .395, .12, .055)]),
-    terra: R("terra", "This is the real wallpaper. Tap the Earth to open Terra.", [
-      S("Open Terra", "terra", "open", .1, .3, .8, .5)]),
+    terra: R("terra", "This is Terra's real Earth, drawn by the wallpaper's own engine and sped up through one full turn, from the day side to the night side and back.", []),
     "m-dot": R("mdot", "This is the real launcher. Tap to open the app drawer.", [
       S("Open the app drawer", "mdot", "drawer", .05, .25, .9, .65)]),
     "m-dash": R("mdash", "This is the real launcher. Tap kithe to open an app, or tap search.", [
@@ -128,7 +127,7 @@
     // previews show a tap now and then, so people see the app answers
     if (ctl.demo && btns.length) {
       let i = 0;
-      ctl.iv(() => { if (busy) return; const k = i++ % btns.length; ctl.tap(btns[k], () => run(r.spots[k])); }, r.every || 6500);
+      if (btns.length) ctl.iv(() => { if (busy) return; const k = i++ % btns.length; ctl.tap(btns[k], () => run(r.spots[k])); }, r.every || 6500);
     }
     // follow the controller's pause (off screen, tab hidden, modal open)
     let was = false;
