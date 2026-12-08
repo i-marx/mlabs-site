@@ -149,3 +149,5 @@ html.zl-locked .modal .m-back{background:radial-gradient(70% 70% at 30% 50%,rgb(
 .device.solid.tr-turn.tr-shake.tr-ret{animation:slabBack 1s cubic-bezier(.5,0,.3,1) forwards}
 @keyframes slabBack{0%{transform:rotateY(180deg) translateZ(24px)}50%{transform:rotateY(270deg) translateZ(70px) rotateX(8deg)}100%{transform:rotateY(360deg) translateZ(0)}}
 @media (prefers-reduced-motion:reduce){.fx .portal .device.solid{animation:none !important}}
+/* phones: no idle sway (a constantly moving 3D layer is drawn soft on phone browsers); thickness shows when a phone turns */
+@media (hover:none),(max-width:700px){.fx .portal .device.solid:not(.tr-turn):not(.vc-prompter){animation:none !important;transform:none}}
