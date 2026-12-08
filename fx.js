@@ -6,7 +6,7 @@ const fine = matchMedia("(pointer: fine)").matches;
 const APPS = window.MLABS_APPS || [];
 const S = (n, o) => window.MLABS_SND && window.MLABS_SND.play(n, o);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const ptr = { x: innerWidth / 2, y: innerHeight / 2, tx: innerWidth / 2, ty: innerHeight / 2, down: 0 };
+const ptr = fine ? { x: innerWidth / 2, y: innerHeight / 2, tx: innerWidth / 2, ty: innerHeight / 2, down: 0 } : { x: -9999, y: -9999, tx: -9999, ty: -9999, down: 0 };
 addEventListener("pointermove", e => { ptr.tx = e.clientX; ptr.ty = e.clientY; }, { passive: true });
 ["pointerup", "pointercancel"].forEach(t => addEventListener(t, e => { if (e.pointerType !== "mouse") { ptr.tx = -9999; ptr.ty = -9999; } }));
 document.documentElement.classList.add("fx");
@@ -133,7 +133,7 @@ if (labs && !reduce) {
     const probe = document.createElement("span"); probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
     labs.append(probe); const base = probe.getBoundingClientRect().top - r.top; probe.remove();
     o.fillText(labs.textContent.trim(), 80, 80 + base);
-    const d = o.getImageData(0, 0, W, Hh).data, step = Math.max(3, Math.round(parseFloat(cs.fontSize) / 70));
+    const d = o.getImageData(0, 0, W, Hh).data, step = innerWidth < 600 ? 2 : Math.max(3, Math.round(parseFloat(cs.fontSize) / 70));
     const old = P; P = [];
     for (let y = 0; y < Hh; y += step) for (let x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 140) {
       const q = old[P.length];
