@@ -182,4 +182,19 @@ ACTS.next = ({ frame, device, ctl, demo }) => {
 };
 
 window.MLABS_ACTS = ACTS;
+
+/* ---------- every phone gets real thickness: stacked rim layers between the screen and its back ---------- */
+function solidify(dev, i) {
+  if (dev.classList.contains("solid")) return;
+  const w = dev.getBoundingClientRect().width || 200, d = Math.max(6, Math.round(w * .045)), n = 9;
+  const slab = document.createElement("span"); slab.className = "slab";
+  for (let k = 1; k <= n; k++) { const l = document.createElement("i"); l.style.setProperty("--z", (d * k / n).toFixed(2)); slab.append(l); }
+  dev.prepend(slab); dev.style.setProperty("--d", d);
+  dev.style.setProperty("--swd", (-(i * 1.3) % 9).toFixed(1) + "s");
+  dev.style.setProperty("--sw", (i % 2 ? 7 : -7) + "deg");
+  dev.classList.add("solid");
+}
+const solidAll = () => document.querySelectorAll(".device").forEach(solidify);
+addEventListener("load", () => setTimeout(solidAll, 50));
+let srt; addEventListener("resize", () => { clearTimeout(srt); srt = setTimeout(() => document.querySelectorAll(".device.solid").forEach(d => { d.querySelector(".slab")?.remove(); d.classList.remove("solid"); solidify(d, 0); }), 300); });
 })();
