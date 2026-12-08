@@ -1,11 +1,50 @@
 [
-  {"t":"2026-12-05T14:10:00+02:00","what":"Every square in the table became a doorway: links straight to each app and site"},
-  {"t":"2026-12-05T13:55:00+02:00","what":"The dot in m.labs learned to keep a beat"},
-  {"t":"2026-12-05T09:00:00+02:00","what":"mlabs.lt went from idea to first version in one morning"},
-  {"t":"2026-12-05T07:40:00+02:00","what":"Siderel 1.0 signed and ready for Google Play"},
-  {"t":"2026-12-05T00:03:00+02:00","what":"Aerivo opened its closed test on Google Play"},
-  {"t":"2026-12-04T22:00:00+02:00","what":"pasistatyk.lt reached 210 house projects and 815 pages"},
-  {"t":"2026-12-04T12:00:00+02:00","what":"Vocra, Zenataro, Kvitra and Qodra started their 14-day tests"},
-  {"t":"2026-12-04T10:00:00+02:00","what":"Saldra got its name"},
-  {"t":"2026-12-03T12:00:00+02:00","what":"Tonaro started its 14-day test"}
+{
+"t": "2026-12-08T00:41:00+02:00",
+"what": "mlabs.lt got a living background, glass, sound and a few hidden tricks"
+},
+{
+"t": "2026-12-07T23:03:00+02:00",
+"what": "Every app on this page now runs as a real recording of the app itself"
+},
+{
+"t": "2026-12-06T15:26:00+02:00",
+"what": "mlabs.lt moved to its own address, on HTTPS"
+},
+{
+"t": "2026-12-05T14:10:00+02:00",
+"what": "Every square in the table became a doorway: links straight to each app and site"
+},
+{
+"t": "2026-12-05T13:55:00+02:00",
+"what": "The dot in m.labs learned to keep a beat"
+},
+{
+"t": "2026-12-05T09:00:00+02:00",
+"what": "mlabs.lt went from idea to first version in one morning"
+},
+{
+"t": "2026-12-05T07:40:00+02:00",
+"what": "Siderel 1.0 signed and ready for Google Play"
+},
+{
+"t": "2026-12-05T00:03:00+02:00",
+"what": "Aerivo opened its closed test on Google Play"
+},
+{
+"t": "2026-12-04T22:00:00+02:00",
+"what": "pasistatyk.lt reached 210 house projects and 815 pages"
+},
+{
+"t": "2026-12-04T12:00:00+02:00",
+"what": "Vocra, Zenataro, Kvitra and Qodra started their 14-day tests"
+},
+{
+"t": "2026-12-04T10:00:00+02:00",
+"what": "Saldra got its name"
+},
+{
+"t": "2026-12-03T12:00:00+02:00",
+"what": "Tonaro started its 14-day test"
+}
 ]
