@@ -21,7 +21,7 @@
       S("Show underground", "septikai", "under", .76, .225, .18, .045),
       S("Zoom in", "septikai", "zoom", .83, .395, .12, .055)]),
     terra: R("terra", "This is Terra's real Earth, drawn by the wallpaper's own engine and sped up through one full turn, from the day side to the night side and back.", []),
-    "m-dot": R("mdot", "This is the real launcher. Tap to open the app drawer.", [
+    "m-dot": R("mdot", "This is the real launcher with a full phone of apps in colour. The glass column on the right is quick launch. Tap to open the app drawer.", [
       S("Open the app drawer", "mdot", "drawer", .05, .25, .9, .65)]),
     "m-dash": R("mdash", "This is the real launcher. Tap kithe to open an app, or tap search.", [
       S("Open kithe", "mdash", "open", .19, .487, .1, .024),
