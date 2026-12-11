@@ -138,3 +138,5 @@
 .portal:hover .device,.portal:focus-visible .device{box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1),0 2px 3px rgb(0 0 0 / .6),0 34px 60px -24px rgb(0 0 0 / .95),0 50px 90px -40px hsl(var(--h) var(--s) 55% / .85)}
 /* the hour glow fades out before the hero ends, so there is no hard line where the next section starts */
 .sky{-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 98%);mask-image:linear-gradient(180deg,#000 35%,transparent 98%)}
+.fx-bar a{white-space:nowrap}
+@media (max-width:420px){.fx-bar a{padding:.45rem .42rem}.fx-bar .fx-mark{margin-right:.15rem}}
