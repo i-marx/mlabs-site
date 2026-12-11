@@ -3,7 +3,7 @@
 <title>Not on the table: m.labs</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZI5s9T/xYQN65MUBq6ZwWPKYXWAi3fiarb+qTVisCrc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZI5s9T/xYQN65MUBq6ZwWPKYXWAi3fiarb+qTVisCrc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mlabs.goatcounter.com; connect-src 'self' https://mlabs.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>
 *{box-sizing:border-box}
@@ -84,4 +84,5 @@ function step(){
 if(!still)requestAnimationFrame(step);else zero.style.cursor="default";
 })();
 </script>
+<script src="/gc.js" async></script>
 </body></html>
