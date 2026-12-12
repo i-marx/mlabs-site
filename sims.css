@@ -457,3 +457,18 @@
 .build-cta p{margin:0;color:var(--mute);font-size:var(--step-1);max-width:46ch}
 @media (max-width:1100px){.tiers{grid-template-columns:1fr 1fr}.build-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.tiers,.build-steps{grid-template-columns:1fr}}
+/* Last thing on the page: the "we build it for you" call */
+.ask{position:relative;overflow:hidden;padding:clamp(4rem,12vw,9rem) 6vw clamp(5rem,14vw,10rem);border-top:1px solid var(--line)}
+.ask::before{content:"";position:absolute;inset:-40%;background:radial-gradient(40% 35% at var(--ax,50%) var(--ay,60%),hsl(var(--ah,320) 90% 55% / .28),transparent 70%);transition:background .2s;pointer-events:none}
+.ask-link{position:relative;display:block;max-width:1440px;margin:0 auto;color:var(--paper);text-decoration:none}
+.ask-small{display:block;color:var(--mute);font-size:var(--step1);margin-bottom:1rem}
+.ask-big{display:block;font-size:clamp(3rem,1.2rem + 9vw,10.5rem);font-weight:780;font-stretch:78%;letter-spacing:-.05em;line-height:.9;min-height:1.85em}
+.ask-word{display:inline-block;color:hsl(var(--ah,320) 95% 68%);transition:color .5s}
+.ask-big .ch{display:inline-block;transition:transform .5s cubic-bezier(.34,1.56,.64,1);will-change:transform}
+.ask-big .ch.sp{width:.25em}
+.ask-cta{display:inline-flex;align-items:center;gap:.8rem;margin-top:clamp(1.6rem,4vw,2.6rem);padding:1rem 1.6rem;border-radius:999px;background:var(--paper);color:#000;font-weight:650;font-size:var(--step0);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.ask-cta::after{content:"";width:.55rem;height:.55rem;border-radius:50%;background:hsl(var(--ah,320) 95% 60%);animation:askPulse 1.4s ease-in-out infinite}
+.ask-link:hover .ask-cta{transform:translateY(-3px) scale(1.03);box-shadow:0 20px 60px -20px hsl(var(--ah,320) 95% 60%)}
+.ask-link:focus-visible{outline:2px solid var(--paper);outline-offset:8px;border-radius:12px}
+@keyframes askPulse{50%{transform:scale(1.7);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.ask-cta::after{animation:none}.ask-big .ch{transition:none}}
