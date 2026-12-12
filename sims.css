@@ -476,3 +476,26 @@
 @keyframes askPulse{50%{transform:scale(1.7);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.ask-cta::after{animation:none}.ask-big .ch{transition:none}}
 @media (max-width:620px){.ask-big{min-height:3.1em}}
+.p-st.lab{color:hsl(var(--h) 80% 74%);border-color:hsl(var(--h) 45% 32%);border-style:dashed}
+/* Sealed: an app still in the lab */
+.sl{position:absolute;inset:0;overflow:hidden;color:hsl(var(--h,200) 90% 78%);background:radial-gradient(70% 45% at 50% 34%,hsl(var(--h,200) 70% 14%),#020203 75%);cursor:crosshair;font-family:var(--font)}
+.sl-grid{position:absolute;inset:0;background-image:linear-gradient(hsl(var(--h,200) 80% 60% / .09) 1px,transparent 1px),linear-gradient(90deg,hsl(var(--h,200) 80% 60% / .09) 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(80% 60% at 50% 40%,#000,transparent)}
+.sl-lens{position:absolute;left:50%;top:32%;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;background:radial-gradient(circle,hsl(var(--h,200) 90% 70% / .22),transparent 70%);box-shadow:0 0 0 1px hsl(var(--h,200) 90% 70% / .35) inset;opacity:0;transition:opacity .3s;pointer-events:none}
+.sl.looking .sl-lens{opacity:1}
+.sl-core{position:absolute;left:50%;top:32%;width:170px;height:170px;margin:-85px 0 0 -85px;display:grid;place-items:center}
+.sl-ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed hsl(var(--h,200) 90% 70% / .5);animation:slSpin 14s linear infinite}
+.sl-ring.r2{inset:22px;border-style:solid;border-color:hsl(var(--h,200) 90% 70% / .25) transparent;animation-duration:6s;animation-direction:reverse}
+.sl-sym{font-size:76px;font-weight:780;font-stretch:80%;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px hsl(var(--h,200) 95% 75%);text-shadow:0 0 24px hsl(var(--h,200) 95% 60% / .6);animation:slGlow 2.6s ease-in-out infinite}
+.sl-tag{position:absolute;left:0;right:0;top:53%;margin:0;text-align:center;font-size:12px;letter-spacing:.32em;color:hsl(var(--h,200) 70% 60%)}
+.sl-name{position:absolute;left:0;right:0;top:57%;margin:0;text-align:center;font-size:34px;font-weight:740;font-stretch:82%;color:#f4f4f1}
+.sl-specs{position:absolute;left:30px;right:30px;top:64%;margin:0;padding:0;list-style:none;font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.3}
+.sl-specs li{min-height:2.6em;margin:.35em 0;padding-left:16px;position:relative;color:hsl(var(--h,200) 60% 62%)}
+.sl-specs li::before{content:"";position:absolute;left:0;top:.45em;width:7px;height:7px;border:1px solid currentColor}
+.sl-specs li.on{color:#e9e9e4}
+.sl-specs li.on::before{background:hsl(var(--h,200) 95% 65%);border-color:transparent}
+.sl-scan{position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(transparent,hsl(var(--h,200) 95% 65% / .16),transparent);animation:slScan 3.4s linear infinite;pointer-events:none}
+.sl-hint{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:hsl(var(--h,200) 40% 55%);font-size:13px}
+@keyframes slSpin{to{transform:rotate(360deg)}}
+@keyframes slGlow{50%{text-shadow:0 0 44px hsl(var(--h,200) 95% 60% / .9)}}
+@keyframes slScan{to{top:100%}}
+@media (prefers-reduced-motion:reduce){.sl-ring,.sl-sym,.sl-scan{animation:none}}

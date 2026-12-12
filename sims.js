@@ -650,5 +650,35 @@ SIMS.next = (s, ctl) => {
   else ctl.script([[1500, dec], [1000, dec], [1000, dec], [1000, dec], [1000, dec], [2500, () => { shown = 0; w.classList.remove("lit"); }]], 200);
 };
 
+/* ---------- Sealed: an app still in the lab, no footage yet ---------- */
+// A blueprint of the app: its symbol drawn in light, a scan line, and its specs decoding one by one.
+// The visitor drags a lens over the blueprint and taps to decode the next spec.
+SIMS.sealed = (s, ctl) => {
+  const a = s._app || {};
+  const st = (window.MLABS_STORY || {})[a.id] || {};
+  const specs = (st.feats || [a.what || ""]).slice(0, 4);
+  const glyph = "01#%&*+=<>/\\|[]{}";
+  s.style.background = "#020203";
+  const w = el("div", "sl", `<div class="sl-grid"></div><div class="sl-lens"></div>
+    <div class="sl-core"><i class="sl-ring r1"></i><i class="sl-ring r2"></i><b class="sl-sym">${a.sym || "?"}</b></div>
+    <p class="sl-tag">IN THE LAB</p><p class="sl-name">${a.name || ""}</p><ul class="sl-specs"></ul><i class="sl-scan"></i>
+    <small class="sl-hint">${ctl.demo ? "" : "Drag to look closer. Tap to decode."}</small>`);
+  s.append(w);
+  const ul = w.querySelector(".sl-specs");
+  const rows = specs.map(t => { const li = el("li"); ul.append(li); return { t, li, shown: 0 }; });
+  let open = 0;
+  ctl.iv(() => rows.forEach((r, i) => {
+    if (i > open) { r.li.textContent = ""; return; }
+    if (r.shown < r.t.length) r.shown = Math.min(r.t.length, r.shown + 3);
+    r.li.textContent = [...r.t].map((c, k) => k < r.shown || c === " " ? c : glyph[(Math.random() * glyph.length) | 0]).join("");
+    r.li.classList.toggle("on", r.shown >= r.t.length);
+  }), 50);
+  const next = () => { if (open < rows.length - 1) open++; else { open = 0; rows.forEach(r => r.shown = 0); } };
+  const lens = w.querySelector(".sl-lens");
+  const move = e => { const r = w.getBoundingClientRect(); lens.style.left = ((e.clientX - r.left) / r.width * 100) + "%"; lens.style.top = ((e.clientY - r.top) / r.height * 100) + "%"; w.classList.add("looking"); };
+  if (!ctl.demo) { w.addEventListener("pointermove", move); w.addEventListener("pointerdown", move); w.addEventListener("click", next); }
+  ctl.script([[1500, next], [1500, next], [1500, next], [3000, next]], 300);
+};
+
 window.MLABS_SIMS = { SIMS, makeCtl, W, H };
 })();

@@ -1,6 +1,61 @@
 // The longer story of each app and site, shown when a portal is opened.
 // story: why it exists. feats: what it actually does. who: who it is for. langs: languages.
 window.MLABS_STORY = {
+  glider: {
+    story: "Most phone games are built to make you pay to skip the hard part. Glider goes the other way: coins come only from clearing levels, and every upgrade makes the next flight fairer, not shorter. Draw a line, let go, and watch a sheet of paper do something it shouldn't.",
+    feats: [
+      "Draw your flight path with one finger, then the wind takes over",
+      "Levels with moving obstacles that need a plan, not just quick hands",
+      "Wooden, metal and jet planes, skins and trails, all earned by playing",
+      "Replay any level any time to beat your best on the leaderboard"
+    ],
+    who: "Anyone with five minutes and one finger",
+    langs: "15 languages"
+  },
+  kovra: {
+    story: "Belief grows the way muscle does: small reps, every day. Kovra gives you one push each morning, asks for today's wins at night, and turns every loss into a lesson. Years of material, from Think and Grow Rich to kaizen and ikigai, so it never repeats itself.",
+    feats: [
+      "A morning push and a night check-in, under a minute each",
+      "Log 1 to 3 wins a day and watch belief build with the streak",
+      "Lessons from the classics of wealth, focus and discipline",
+      "Real-life challenges: next time you fail, react the opposite way"
+    ],
+    who: "Young founders and anyone building something of their own",
+    langs: "15 languages"
+  },
+  atar: {
+    story: "Galleries take 40 to 50 percent, and most artists are never seen outside their own city. Atar puts every studio in Europe on one map: buyers zoom in to their street or filter by style and size, and artists keep far more of every sale. The name comes from Ātar, the sacred fire.",
+    feats: [
+      "A map of artists across Europe that zooms like a street map",
+      "A gallery filtered by style, size, colour and price",
+      "Every AI-made work carries a mark that can never be hidden",
+      "The first 1,000 artists sell with 0% commission"
+    ],
+    who: "Art lovers, collectors and working artists",
+    langs: "Many European languages, on Android, iPhone and the web"
+  },
+  uplink: {
+    story: "Most apps want you to open them. Uplink barely has a home screen. It lives in your notifications: a few short lines a day, each written about your actual day and sent at the moment it lands best. No feed, nothing to scroll, nothing to keep up with.",
+    feats: [
+      "Read it from the notification, no need to open the app",
+      "Timed to the moment a line matters most to you",
+      "Plain, specific lines about your day, never vague horoscope talk",
+      "No feed, no ads, ever"
+    ],
+    who: "People who want fewer apps and better timing",
+    langs: "English first"
+  },
+  gamyba: {
+    story: "In most workshops the plan lives on paper and in one person's head. gamyba.pro reads a photo of the order, works out the cuts with the least waste, uses leftover sheets first, and lets the team tick off each step on a phone so work picks up exactly where it stopped.",
+    feats: [
+      "Snap the order sheet: the plan is read straight from the photo",
+      "Cutting plans that use leftovers first and show what remains",
+      "Every step ticked off on a phone, so work resumes where it stopped",
+      "Stock intake by photographing a handwritten list"
+    ],
+    who: "Sheet metal and fabrication workshops",
+    langs: "Lithuanian and English"
+  },
   terra: {
     story: "Most wallpapers are a photo that never changes. Terra puts the real Earth behind your apps: the sunlit half and the night half sit exactly where they are outside right now, so your home screen quietly tells the time of the whole planet.",
     feats: [

@@ -6,12 +6,12 @@ const { SIMS, makeCtl, W, H } = window.MLABS_SIMS;
 const APPS = window.MLABS_APPS;
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const status = a => a.mystery ? "In the lab" : a.web ? (a.status === "live" ? "Live" : "Being built") : { live: "On Google Play", test: "In testing", soon: "Being built" }[a.status];
+const status = a => a.mystery ? "In the lab" : a.web ? (a.status === "live" ? "Live" : a.status === "lab" ? "In the lab" : "Being built") : { live: "On Google Play", test: "In testing", soon: "Being built", lab: "In the lab" }[a.status];
 
 // one screen = a 360 x 780 stage scaled to its frame
 function mount(frame, a, demo) {
   const scr = document.createElement("div");
-  scr.className = "scr" + (a.web ? " web" : "");
+  scr.className = "scr" + (a.web ? " web" : ""); scr._app = a;
   frame.append(scr);
   const fit = () => { const k = frame.clientWidth / W; scr.style.transform = `scale(${k})`; };
   fit();
@@ -67,8 +67,8 @@ const modal = {
     const st = (window.MLABS_STORY || {})[a.id]; $(".m-info").scrollTop = 0;
     $("#m-what").textContent = st ? st.story : a.what;
     { const ul = $("#m-feats"); ul.replaceChildren(); (st ? st.feats : []).forEach(f => { const li = document.createElement("li"); li.textContent = f; ul.append(li); }); ul.hidden = !st; }
-    { const rec = window.MLABS_REC && window.MLABS_REC.RECS[a.id]; $("#m-try").textContent = (rec && rec.tryText) || a.tryText || ""; }
-    $("#m-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${status(a)}</dd>${st ? `<dt>Made for</dt><dd>${st.who}</dd><dt>Languages</dt><dd>${st.langs}</dd>` : ""}${a.web || a.mystery ? "" : "<dt>Ads</dt><dd>None, ever</dd><dt>Account</dt><dd>Not needed</dd>"}`;
+    { const rec = window.MLABS_REC && window.MLABS_REC.RECS[a.id]; const tt = (rec && rec.tryText) || a.tryText || ""; $("#m-try").textContent = tt; $("#m-try").hidden = !tt; }
+    $("#m-facts").innerHTML = `<dt>Price</dt><dd>${a.price}</dd><dt>Status</dt><dd>${status(a)}</dd>${st ? `<dt>Made for</dt><dd>${st.who}</dd><dt>Languages</dt><dd>${st.langs}</dd>` : ""}${a.web || a.mystery ? "" : "<dt>Ads</dt><dd>None, ever</dd><dt>Account</dt><dd>" + (a.acct || "Not needed") + "</dd>"}`;
     const play = a.play || (a.status === "live" && a.pkg ? `https://play.google.com/store/apps/details?id=${a.pkg}` : "");
     const btns = [];
     if (play) btns.push(`<a class="btn" href="${play}" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>`);

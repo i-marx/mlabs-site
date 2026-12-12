@@ -8,7 +8,7 @@ vm.runInContext(fs.readFileSync("stories.js", "utf8"), ctx);
 const APPS = ctx.window.MLABS_APPS, STORY = ctx.window.MLABS_STORY || {};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" }[c]));
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://mlabs.goatcounter.com; connect-src 'self' https://mlabs.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests";
-const statusText = a => a.status === "live" ? "On Google Play" : a.status === "test" ? "In closed testing on Google Play" : "Being built";
+const statusText = a => a.status === "live" ? "On Google Play" : a.status === "test" ? "In closed testing on Google Play" : a.status === "lab" ? "In the lab" : "Being built";
 let n = 0;
 for (const a of APPS) {
   if (a.web || a.mystery) continue;
@@ -42,7 +42,7 @@ for (const a of APPS) {
 ${poster ? `<img class="ap-shot" src="${poster}" alt="${esc(a.name)} running on a phone" width="540" height="1204" loading="lazy">` : ""}
 <p class="ap-story">${esc(st.story || a.what)}</p>
 ${st.feats ? `<ul class="pp-sum">${st.feats.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
-<dl class="ap-facts"><dt>Price</dt><dd>${esc(a.price)}</dd><dt>Status</dt><dd>${statusText(a)}</dd>${st.who ? `<dt>Made for</dt><dd>${esc(st.who)}</dd>` : ""}${st.langs ? `<dt>Languages</dt><dd>${esc(st.langs)}</dd>` : ""}<dt>Ads</dt><dd>None, ever</dd><dt>Account</dt><dd>Not needed</dd></dl>
+<dl class="ap-facts"><dt>Price</dt><dd>${esc(a.price)}</dd><dt>Status</dt><dd>${statusText(a)}</dd>${st.who ? `<dt>Made for</dt><dd>${esc(st.who)}</dd>` : ""}${st.langs ? `<dt>Languages</dt><dd>${esc(st.langs)}</dd>` : ""}<dt>Ads</dt><dd>None, ever</dd><dt>Account</dt><dd>${esc(a.acct || "Not needed")}</dd></dl>
 <p class="ap-cta">${btns.join(" ")}</p>
 ${play ? "" : `<p class="ap-note">Coming to Google Play. Early look: <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name)}">hello@mlabs.lt</a></p>`}
 </main>
