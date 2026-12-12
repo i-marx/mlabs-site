@@ -103,7 +103,7 @@ const m = $(".m-info"); m && m.classList.add("glass", "glass-deep");
 
 // a floating glass bar that appears once you leave the hero
 const bar = document.createElement("nav"); bar.className = "fx-bar glass"; bar.setAttribute("aria-label", "Sections");
-bar.innerHTML = `<a class="fx-mark" href="#top">m<i>.</i>labs</a><a href="#table">Apps</a><a href="#site-portals">Websites</a><a href="#about">About</a><a href="#build">Hire us</a><a class="fx-mail" href="mailto:hello@mlabs.lt">Say hello</a>`;
+bar.innerHTML = `<a class="fx-mark" href="#top">m<i>.</i>labs</a><a href="#table">Apps</a><a href="#site-portals">Websites</a><a href="#about">About</a><a href="work/">Hire us</a><a class="fx-mail" href="mailto:hello@mlabs.lt">Say hello</a>`;
 document.body.append(bar);
 new IntersectionObserver(([en]) => bar.classList.toggle("on", !en.isIntersecting), { threshold: .25 }).observe($(".hero"));
 // scroll progress line inside the bar
