@@ -9,7 +9,7 @@ window.MLABS_APPS = [
   {id:"m-dot", line:"A calm, minimal home screen", pkg:"com.mlabs.m", sym:"m.", name:"m.", hue:0, sat:0, fam:"Your phone", status:"test",
    what:"A minimalist home screen. Clean icons in black and white, one swipe to everything.",
    price:"€2.99", toy:"mdot", tryText:"Tap any icon to open it."},
-  {id:"m-dash", line:"Your home screen as pure text", pkg:"com.mlabs.mdash", sym:"m-", name:"m-", hue:0, sat:0, fam:"Your phone", status:"test",
+  {id:"m-dash", line:"Your home screen as pure text", pkg:"com.mlabs.mdash", sym:"m-", name:"m-", hue:0, sat:0, fam:"Your phone", status:"live",
    what:"Your home screen as pure text. Type to find an app, nothing else on screen.",
    price:"€1.99", toy:"mdash", input:"Type an app name", tryText:"Type a few letters, then press Enter or tap a name."},
   {id:"enkirai", line:"A coach in your ear during real talks", pkg:"ai.enkirai.app", site:"https://enkirai.com", sym:"En", name:"Enkirai", hue:172, fam:"Focus and sound", status:"test",
