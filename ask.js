@@ -8,7 +8,15 @@
   const glyphs = "abcdefghijklmnopqrstuvwxyz#%&*+=?";
   let i = 0, timer = 0, raf = 0;
   const split = (el, text) => {
-    el.replaceChildren(...[...text].map(c => { const s = document.createElement("span"); s.className = c === " " ? "ch sp" : "ch"; s.textContent = c === " " ? " " : c; return s; }));
+    // Letters grouped per word so a word never breaks across lines
+    const out = [];
+    text.split(" ").forEach((w, wi) => {
+      if (wi) { const sp = document.createElement("span"); sp.className = "ch sp"; sp.textContent = " "; out.push(sp); }
+      const word = document.createElement("span"); word.className = "wd";
+      [...w].forEach(c => { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; word.append(s); });
+      out.push(word);
+    });
+    el.replaceChildren(...out);
   };
   split(big.querySelector(".ask-lead"), "We build");
   split(wordEl, words[0][0]);
