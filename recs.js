@@ -5,7 +5,7 @@
    so the swap is invisible. An app with no entry keeps its drawn sim. */
 (() => {
   const A = 1280 / 2856; // recorded on the Pixel 10 Pro virtual phone
-  const R = (app, tryText, spots) => ({ idle: `rec/${app}/idle.mp4`, poster: `rec/${app}/poster.jpg`, aspect: A, tryText, spots });
+  const R = (app, tryText, spots) => ({ idle: `rec/${app}/idle.mp4?v=1212`, poster: `rec/${app}/poster.jpg`, aspect: A, tryText, spots });
   const S = (label, app, clip, x, y, w, h, sfx) => ({ label, clip: `rec/${app}/${clip}.mp4`, x, y, w, h, sfx });
   const buzz = t => ({ buzz: t });
   const W = 390 / 844; // websites, recorded in a phone browser
