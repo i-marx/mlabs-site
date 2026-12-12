@@ -27,7 +27,7 @@ for (const a of APPS) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(a.name)}: ${esc(a.line)} | m.labs</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="https://mlabs.lt/${esc(a.id)}/">
-<meta property="og:title" content="${esc(a.name)}: ${esc(a.line)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="https://mlabs.lt/${esc(a.id)}/"><meta property="og:image" content="https://mlabs.lt/og-2026.png">
+<meta property="og:title" content="${esc(a.name)}: ${esc(a.line)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="https://mlabs.lt/${esc(a.id)}/"><meta property="og:image" content="https://mlabs.lt/og-2026.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
