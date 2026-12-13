@@ -499,3 +499,13 @@
 @keyframes slGlow{50%{text-shadow:0 0 44px hsl(var(--h,200) 95% 60% / .9)}}
 @keyframes slScan{to{top:100%}}
 @media (prefers-reduced-motion:reduce){.sl-ring,.sl-sym,.sl-scan{animation:none}}
+.reach{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 1.4rem;padding:2.4rem 6vw 3.4rem;border-top:1px solid var(--line)}
+.reach a{display:flex;align-items:center;gap:.8rem;min-height:48px;padding:.6rem 1.3rem .6rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--paper);text-decoration:none;transition:border-color .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.reach a:hover{border-color:var(--paper);transform:translateY(-2px)}
+.reach a:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.reach-ico{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--paper);color:#000}
+.reach-ico svg{width:1.3rem;height:1.3rem;fill:currentColor}
+.reach a>span:last-child{display:flex;flex-direction:column;font-weight:640;line-height:1.2}
+.reach small{font-weight:400;color:var(--mute);font-size:.85rem}
+.build-btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.build-btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--paper)}

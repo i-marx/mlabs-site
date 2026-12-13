@@ -46,7 +46,7 @@ ${st.feats ? `<ul class="pp-sum">${st.feats.map(f => `<li>${esc(f)}</li>`).join(
 <p class="ap-cta">${btns.join(" ")}</p>
 ${play ? "" : `<p class="ap-note">Coming to Google Play. Early look: <a href="mailto:hello@mlabs.lt?subject=${encodeURIComponent(a.name)}">hello@mlabs.lt</a></p>`}
 </main>
-<footer class="pp-foot">m.labs, Lithuania. <a href="../">All apps</a>${privacy ? ` &nbsp; <a href="privacy/">Privacy policy</a>` : ""}</footer>
+<footer class="pp-foot">m.labs, Lithuania. <a href="../">All apps</a> &nbsp; <a href="mailto:hello@mlabs.lt">hello@mlabs.lt</a> &nbsp; <a href="https://t.me/marius" target="_blank" rel="noopener">Telegram</a>${privacy ? ` &nbsp; <a href="privacy/">Privacy policy</a>` : ""}</footer>
 <script src="../guard.js"></script>
 <script src="/gc.js" async></script>
 </body></html>
