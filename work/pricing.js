@@ -14,10 +14,13 @@
       const base = +el.dataset.eur; if (base >= 20) el.textContent = "€" + nice(base * k).toLocaleString("en-US");
     });
     const p = document.getElementById("wk-load"); if (!p) return;
-    const free = Math.max(0, L.slots - L.booked);
+    // the bar shows real work in the lab: one tick per product in build, test or store review (HQ keeps "lab" current)
+    const lab = Math.max(0, L.lab | 0), rate = { quiet: "launch rate", steady: "standard rate", busy: "peak rate", full: "waitlist" }[name];
     p.innerHTML = "";
-    const dot = document.createElement("i"); dot.className = "wk-load-dot " + name;
-    p.append(dot, `Studio load: ${name}. ${free} of ${L.slots} build slots open, ${note}.`);
-    p.hidden = false;
+    const bar = document.createElement("span"); bar.className = "wk-bar"; bar.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < Math.max(24, lab); i++) { const t = document.createElement("i"); if (i < lab) { t.className = "on"; t.style.animationDelay = (i * 0.0618).toFixed(3) + "s"; } bar.append(t); }
+    const txt = document.createElement("span");
+    txt.textContent = `In the lab now: ${lab} products in build, test or store review. Client prices: ${rate}.`;
+    p.append(bar, txt); p.hidden = false;
   }).catch(() => {});
 })();
