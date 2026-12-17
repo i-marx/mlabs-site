@@ -15,7 +15,7 @@ document.documentElement.classList.add("fx");
 const bg = document.createElement("canvas"); bg.className = "fx-bg"; bg.setAttribute("aria-hidden", "true");
 document.body.prepend(bg);
 const gl = bg.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: "low-power" });
-let hueNow = 230, hueGoal = 230, bgOn = !!gl;
+let hueNow = 318, hueGoal = 318, bgOn = !!gl;
 if (gl) {
   const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   const fs = `precision mediump float;
@@ -33,9 +33,10 @@ void main(){
  float f=fbm(q*1.8+w*2.2+vec2(0.,s*.6));
  vec2 mp=(m-.5*r)/r.y;float md=exp(-3.5*length(q-mp));
  float band=smoothstep(.25,.95,f)*(.55+.45*sin(q.x*2.+T*6.+w.y*4.));
- vec3 c1=hsl(fract(h/360.),.85,.5),c2=hsl(fract((h+70.)/360.),.8,.45),c3=hsl(fract((h-60.)/360.),.75,.35);
- vec3 col=mix(c3,c1,w.x);col=mix(col,c2,band);
- float glow=band*.42+f*f*.22+md*.35;
+ float wh=(285.+clamp((w.x-.3)*200.+uv.x*55.+band*25.,0.,95.))/360.;
+ vec3 c1=hsl(fract(wh),.9,.55),c2=hsl(fract(wh+.07),.85,.5),c3=hsl(296./360.,.7,.22),ac=hsl(fract(h/360.),.8,.5);
+ vec3 col=mix(c3,c1,w.x);col=mix(col,c2,band);col=mix(col,ac,.12);
+ float glow=band*.5+f*f*.26+md*.3;
  vec3 o=col*glow;
  o*=smoothstep(1.25,.15,length(uv-vec2(.5,.45)))*.9+.1;
  o+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5)-.5)*.018;

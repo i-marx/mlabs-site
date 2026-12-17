@@ -14,6 +14,21 @@ function fit(cv) {
 /* ---------- hero: the dot is a metronome, its rings keep your rhythm ---------- */
 const hero = $(".hero"), rc = $("#ripple"), dot = $("#dot");
 let H = fit(rc), sources = [], heroOn = true;
+// golden-angle dot field around the dot (Fibonacci phyllotaxis), drawn once, slowly turning
+let FIELD = null;
+function makeField() {
+  const R = Math.min(1600, Math.hypot(innerWidth, innerHeight) * .85), step = Math.max(9, Math.min(15, innerWidth / 90));
+  const cv = document.createElement("canvas"); cv.width = cv.height = Math.ceil(R * 2 * DPR);
+  const x = cv.getContext("2d"); x.scale(DPR, DPR);
+  const ga = Math.PI * (3 - Math.sqrt(5)), N = Math.floor((R / step) ** 2), cols = ["255,214,160", "255,170,200", "250,236,220", "255,255,255"];
+  for (let n = 4; n < N; n++) {
+    const r = step * Math.sqrt(n), t = r / R, a = .8 * (1 - t) ** 1.8; if (a < .01) continue;
+    x.fillStyle = `rgba(${n % 3 ? cols[n % 4] : cols[3]},${a})`;
+    x.beginPath(); x.arc(R + r * Math.cos(n * ga), R + r * Math.sin(n * ga), 1.6 - .7 * t, 0, 7); x.fill();
+  }
+  FIELD = { cv, R };
+}
+makeField();
 function dotPos() {
   const a = dot.getBoundingClientRect(), b = rc.getBoundingClientRect();
   return { x: a.left - b.left + a.width * .5, y: a.top - b.top + a.height * .78 };
@@ -25,7 +40,7 @@ hero.addEventListener("pointerdown", e => {
   addSource(e.clientX - b.left, e.clientY - b.top + scrollY, APPS[Math.floor(Math.random() * APPS.length)].hue);
   $("#hint").classList.add("gone");
 });
-addEventListener("resize", () => { H = fit(rc); });
+addEventListener("resize", () => { H = fit(rc); makeField(); });
 // the rings now cover the whole page, so they keep running while you scroll
 
 // Beats: every ring that leaves the dot. pattern = gaps in seconds, looped. v = ring speed px/s.
@@ -77,6 +92,7 @@ function drawHero(now) {
   const { c, w, h } = H; c.clearRect(0, 0, w, h);
   const d = dotPos(), maxR = Math.hypot(Math.max(w - d.x, d.x), document.documentElement.scrollHeight - scrollY - d.y);
   const near = Math.max(0, -d.y), far = Math.hypot(Math.max(w - d.x, d.x), h - d.y);
+  if (FIELD && d.y > -FIELD.R) { c.save(); c.translate(d.x, d.y); c.rotate(now / 1000 * (reduce ? 0 : .012)); c.drawImage(FIELD.cv, -FIELD.R, -FIELD.R, FIELD.R * 2, FIELD.R * 2); c.restore(); }
   // keep the rhythm going: audible for 15 s after the last tap, silent rings forever after
   let guard = 0;
   while (nextBeat <= now && guard++ < 64) {
@@ -90,10 +106,10 @@ function drawHero(now) {
     const fade = Math.max(.45, 1 - r / maxR);
     if (b.loud) {
       c.lineWidth = b.accent ? 2.5 : 1.8;
-      c.strokeStyle = b.accent ? `hsla(${TONARO},80%,68%,${.85 * fade})` : `rgba(244,244,241,${.7 * fade})`;
+      c.strokeStyle = b.accent ? `hsla(${TONARO},80%,68%,${.85 * fade})` : `rgba(250,232,210,${.7 * fade})`;
     } else {
       c.lineWidth = 1;
-      c.strokeStyle = b.accent ? `hsla(${TONARO},70%,66%,${.3 * fade})` : `rgba(244,244,241,${.22 * fade})`;
+      c.strokeStyle = b.accent ? `hsla(${TONARO},70%,66%,${.3 * fade})` : `rgba(250,232,210,${.26 * fade})`;
     }
     c.beginPath(); c.arc(d.x, d.y, r, 0, 7); c.stroke();
   }
