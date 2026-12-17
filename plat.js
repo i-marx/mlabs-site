@@ -1,0 +1,1 @@
+(function(){var b=document.querySelectorAll(".plat button"),p=document.getElementById("portals"),s=document.getElementById("plat-soon");b.forEach(function(x){x.addEventListener("click",function(){var ios=x.dataset.plat==="ios";b.forEach(function(y){y.setAttribute("aria-pressed",String(y===x))});if(p)p.hidden=ios;if(s)s.hidden=!ios;});});})();

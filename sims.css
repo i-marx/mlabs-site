@@ -509,3 +509,9 @@
 .reach small{font-weight:400;color:var(--mute);font-size:.85rem}
 .build-btns{display:flex;flex-wrap:wrap;gap:.8rem}
 .build-btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--paper)}
+
+.hero-sub{margin-top:10px;opacity:.6;font-size:.95em}
+.plat{display:inline-flex;gap:2px;margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.plat button{appearance:none;border:0;background:none;color:inherit;opacity:.6;font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.plat button[aria-pressed=true]{background:rgba(255,255,255,.12);opacity:1}
+.plat-soon{opacity:.7;padding:24px 0}
