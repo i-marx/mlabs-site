@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../sims.css?v=1213b">
-<link rel="stylesheet" href="work.css?v=1213b">
+<link rel="stylesheet" href="work.css?v=1217">
 </head>
 <body class="work">
 <header class="wk-top">
@@ -29,6 +29,7 @@
   <section class="wk-hero">
     <h1>Frontier technology. Relentless ambition.</h1>
     <p>m.labs makes its own apps and runs the whole studio on AI agents that check, ship and report every day. We take on selected projects with partners who move fast: apps, websites, Telegram products, social media, brand and AI agents, built to the same standard as our own. Fixed price agreed before any work starts, and everything is yours at the end.</p>
+    <p class="wk-load" id="wk-load" hidden></p>
   </section>
 
   <section class="build" id="apps" aria-labelledby="apps-title">
@@ -39,25 +40,25 @@
     <div class="tiers">
       <article class="tier">
         <h3>Website</h3>
-        <p class="tier-price"><small>from</small> €1,900</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="790">€790</span></p>
         <p class="tier-what">A fast, secure site for your product or business, built to be found on Google.</p>
         <ul><li>Design made for your brand, phone first</li><li>Up to 3 languages</li><li>Search setup and your own domain</li><li>Ready in 2 to 3 weeks</li></ul>
       </article>
       <article class="tier">
         <h3>Android app</h3>
-        <p class="tier-price"><small>from</small> €6,900</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="2790">€2,790</span></p>
         <p class="tier-what">One focused app, built native and launched on Google Play under your name.</p>
         <ul><li>Design, build and a weekly test version</li><li>Store listing, screenshots and privacy page</li><li>Closed test with 12 testers for 14 days</li><li>Ready in 4 to 6 weeks</li></ul>
       </article>
       <article class="tier tier-main">
         <h3>Launch package</h3>
-        <p class="tier-price"><small>from</small> €12,900</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="5190">€5,190</span></p>
         <p class="tier-what">App, website and store launch handled end to end, the way we ship our own.</p>
         <ul><li>Everything in Website and Android app</li><li>Payments: one-time or subscription</li><li>The app and listing in up to 15 languages</li><li>Launch week support, ready in 6 to 8 weeks</li></ul>
       </article>
       <article class="tier">
         <h3>App care</h3>
-        <p class="tier-price">€390 <small>a month</small></p>
+        <p class="tier-price"><span class="pz" data-eur="190">€190</span> <small>a month</small></p>
         <p class="tier-what">Your app stays current after launch, without you chasing anyone.</p>
         <ul><li>Yearly Android version updates</li><li>Google Play policy changes handled</li><li>Small fixes and changes each month</li><li>A short report on installs and reviews</li></ul>
       </article>
@@ -72,25 +73,25 @@
     <div class="tiers">
       <article class="tier">
         <h3>AI audit</h3>
-        <p class="tier-price">€690</p>
+        <p class="tier-price"><span class="pz" data-eur="290">€290</span></p>
         <p class="tier-what">Find where AI saves your team the most hours, before spending on a build.</p>
         <ul><li>A working session on how your week really runs</li><li>A written plan: which jobs, which tools, what it costs to run</li><li>Quick wins you can switch on yourself</li><li>Counted toward a build if you go ahead</li></ul>
       </article>
       <article class="tier">
         <h3>AI agent</h3>
-        <p class="tier-price"><small>from</small> €2,900</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="1190">€1,190</span></p>
         <p class="tier-what">One agent that owns one job: inbox, leads, reports or customer questions.</p>
         <ul><li>Connected to Gmail, Drive, Slack, Notion or Telegram</li><li>Runs on a schedule or when something arrives</li><li>Asks you before it sends, pays or deletes</li><li>Ready in 2 to 3 weeks</li></ul>
       </article>
       <article class="tier tier-main">
         <h3>Agent team</h3>
-        <p class="tier-price"><small>from</small> €7,900</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="3190">€3,190</span></p>
         <p class="tier-what">Several agents working together, with one live dashboard to see it all.</p>
         <ul><li>Agents that check, follow up and report on their own</li><li>A dashboard of tasks, numbers and costs, updated by the agents</li><li>Clear rules for what needs your yes</li><li>Ready in 4 to 6 weeks</li></ul>
       </article>
       <article class="tier">
         <h3>Agent management</h3>
-        <p class="tier-price"><small>from</small> €590 <small>a month</small></p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="290">€290</span> <small>a month</small></p>
         <p class="tier-what">We run and watch your agents, including ones someone else built, so they keep working.</p>
         <ul><li>Every run checked, breaks fixed fast</li><li>Instructions tuned as your work changes</li><li>New small jobs added each month</li><li>A monthly report: hours saved and running costs</li></ul>
       </article>
@@ -98,38 +99,38 @@
     <div class="auto" id="auto">
       <div class="apps-head auto-head"><h2>Automations by area</h2><p>Ready-to-build agents with a one-time setup price and a monthly price to run and care for them. Mix any of them; two or more share one monthly fee.</p></div>
       <div class="auto-group"><h3>Marketing and social media</h3><ul>
-        <li><div><b>Automated social media</b><p>Posts drafted in your voice, scheduled on Instagram, Facebook, X, LinkedIn and Telegram; you approve with one tap</p></div><div class="auto-price"><span>from €1,900</span><span class="auto-mo">+ €490 a month</span></div></li>
-        <li><div><b>Comments and DMs</b><p>Replies to common questions, flags leads and complaints to you</p></div><div class="auto-price"><span>from €1,400</span><span class="auto-mo">+ €290 a month</span></div></li>
-        <li><div><b>Content repurposing</b><p>One video or article turned into posts, shorts scripts and a newsletter</p></div><div class="auto-price"><span>from €1,200</span><span class="auto-mo">+ €290 a month</span></div></li>
-        <li><div><b>Weekly marketing report</b><p>Reach, clicks and sales from every channel in one short summary</p></div><div class="auto-price"><span>from €900</span><span class="auto-mo">+ €150 a month</span></div></li>
+        <li><div><b>Automated social media</b><p>Posts drafted in your voice, scheduled on Instagram, Facebook, X, LinkedIn and Telegram; you approve with one tap</p></div><div class="auto-price"><span>from <span class="pz" data-eur="790">€790</span></span><span class="auto-mo">+ <span class="pz" data-eur="290">€290</span> a month</span></div></li>
+        <li><div><b>Comments and DMs</b><p>Replies to common questions, flags leads and complaints to you</p></div><div class="auto-price"><span>from <span class="pz" data-eur="590">€590</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
+        <li><div><b>Content repurposing</b><p>One video or article turned into posts, shorts scripts and a newsletter</p></div><div class="auto-price"><span>from <span class="pz" data-eur="490">€490</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
+        <li><div><b>Weekly marketing report</b><p>Reach, clicks and sales from every channel in one short summary</p></div><div class="auto-price"><span>from <span class="pz" data-eur="390">€390</span></span><span class="auto-mo">+ <span class="pz" data-eur="79">€79</span> a month</span></div></li>
       </ul></div>
       <div class="auto-group"><h3>Accounting and finance</h3><ul>
-        <li><div><b>Invoice and receipt capture</b><p>Bills from email and photos read, sorted and filed to your accounting tool or sheet</p></div><div class="auto-price"><span>from €1,900</span><span class="auto-mo">+ €290 a month</span></div></li>
-        <li><div><b>Payment reminders</b><p>Unpaid invoices followed up politely on a schedule, paid ones closed</p></div><div class="auto-price"><span>from €1,200</span><span class="auto-mo">+ €190 a month</span></div></li>
-        <li><div><b>Bank matching and month-end pack</b><p>Payments matched to invoices, VAT and expense summary ready for your accountant</p></div><div class="auto-price"><span>from €2,900</span><span class="auto-mo">+ €390 a month</span></div></li>
-        <li><div><b>Cash and spend dashboard</b><p>Income, costs and runway updated every day</p></div><div class="auto-price"><span>from €2,400</span><span class="auto-mo">+ €190 a month</span></div></li>
+        <li><div><b>Invoice and receipt capture</b><p>Bills from email and photos read, sorted and filed to your accounting tool or sheet</p></div><div class="auto-price"><span>from <span class="pz" data-eur="790">€790</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
+        <li><div><b>Payment reminders</b><p>Unpaid invoices followed up politely on a schedule, paid ones closed</p></div><div class="auto-price"><span>from <span class="pz" data-eur="490">€490</span></span><span class="auto-mo">+ <span class="pz" data-eur="99">€99</span> a month</span></div></li>
+        <li><div><b>Bank matching and month-end pack</b><p>Payments matched to invoices, VAT and expense summary ready for your accountant</p></div><div class="auto-price"><span>from <span class="pz" data-eur="1190">€1,190</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
+        <li><div><b>Cash and spend dashboard</b><p>Income, costs and runway updated every day</p></div><div class="auto-price"><span>from <span class="pz" data-eur="990">€990</span></span><span class="auto-mo">+ <span class="pz" data-eur="99">€99</span> a month</span></div></li>
       </ul></div>
       <div class="auto-group"><h3>Sales and customers</h3><ul>
-        <li><div><b>Lead research and follow-up</b><p>New leads found, enriched, written to and followed up, all logged in your CRM</p></div><div class="auto-price"><span>from €2,900</span><span class="auto-mo">+ €490 a month</span></div></li>
-        <li><div><b>Customer support agent</b><p>Answers on your site, email or Telegram from your own documents, hands hard cases to you</p></div><div class="auto-price"><span>from €2,400</span><span class="auto-mo">+ €390 a month</span></div></li>
-        <li><div><b>Quotes and proposals</b><p>A request comes in, a priced draft quote is ready for your check in minutes</p></div><div class="auto-price"><span>from €2,900</span><span class="auto-mo">+ €290 a month</span></div></li>
+        <li><div><b>Lead research and follow-up</b><p>New leads found, enriched, written to and followed up, all logged in your CRM</p></div><div class="auto-price"><span>from <span class="pz" data-eur="1190">€1,190</span></span><span class="auto-mo">+ <span class="pz" data-eur="290">€290</span> a month</span></div></li>
+        <li><div><b>Customer support agent</b><p>Answers on your site, email or Telegram from your own documents, hands hard cases to you</p></div><div class="auto-price"><span>from <span class="pz" data-eur="990">€990</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
+        <li><div><b>Quotes and proposals</b><p>A request comes in, a priced draft quote is ready for your check in minutes</p></div><div class="auto-price"><span>from <span class="pz" data-eur="1190">€1,190</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
       </ul></div>
       <div class="auto-group"><h3>Operations and admin</h3><ul>
-        <li><div><b>Inbox assistant</b><p>Email sorted, drafts ready, meetings booked, nothing important missed</p></div><div class="auto-price"><span>from €1,900</span><span class="auto-mo">+ €290 a month</span></div></li>
-        <li><div><b>Meeting notes to tasks</b><p>Calls turned into notes, decisions and tasks in your tool</p></div><div class="auto-price"><span>from €1,200</span><span class="auto-mo">+ €190 a month</span></div></li>
-        <li><div><b>Document processing</b><p>Contracts, forms and orders turned into clean data you can search</p></div><div class="auto-price"><span>from €2,400</span><span class="auto-mo">+ €290 a month</span></div></li>
-        <li><div><b>Production and order planning</b><p>Orders, materials and cut lists planned and reported for workshops and factories</p></div><div class="auto-price"><span>from €3,900</span><span class="auto-mo">+ €490 a month</span></div></li>
-        <li><div><b>Online shop operations</b><p>Product listings written and translated, stock and price checks, review replies</p></div><div class="auto-price"><span>from €2,400</span><span class="auto-mo">+ €390 a month</span></div></li>
-        <li><div><b>Translation and localisation</b><p>Your site, app or documents in up to 15 languages, kept in sync as you edit</p></div><div class="auto-price"><span>from €900</span><span class="auto-mo">+ €150 a month</span></div></li>
+        <li><div><b>Inbox assistant</b><p>Email sorted, drafts ready, meetings booked, nothing important missed</p></div><div class="auto-price"><span>from <span class="pz" data-eur="790">€790</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
+        <li><div><b>Meeting notes to tasks</b><p>Calls turned into notes, decisions and tasks in your tool</p></div><div class="auto-price"><span>from <span class="pz" data-eur="490">€490</span></span><span class="auto-mo">+ <span class="pz" data-eur="99">€99</span> a month</span></div></li>
+        <li><div><b>Document processing</b><p>Contracts, forms and orders turned into clean data you can search</p></div><div class="auto-price"><span>from <span class="pz" data-eur="990">€990</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
+        <li><div><b>Production and order planning</b><p>Orders, materials and cut lists planned and reported for workshops and factories</p></div><div class="auto-price"><span>from <span class="pz" data-eur="1590">€1,590</span></span><span class="auto-mo">+ <span class="pz" data-eur="290">€290</span> a month</span></div></li>
+        <li><div><b>Online shop operations</b><p>Product listings written and translated, stock and price checks, review replies</p></div><div class="auto-price"><span>from <span class="pz" data-eur="990">€990</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
+        <li><div><b>Translation and localisation</b><p>Your site, app or documents in up to 15 languages, kept in sync as you edit</p></div><div class="auto-price"><span>from <span class="pz" data-eur="390">€390</span></span><span class="auto-mo">+ <span class="pz" data-eur="79">€79</span> a month</span></div></li>
       </ul></div>
       <div class="auto-group"><h3>Communities and Web3</h3><ul>
-        <li><div><b>Telegram community management</b><p>Moderation, welcomes, announcements and answers to common questions</p></div><div class="auto-price"><span>from €1,900</span><span class="auto-mo">+ €390 a month</span></div></li>
-        <li><div><b>Telegram bots and mini apps</b><p>Custom bots, payments and mini apps inside Telegram</p></div><div class="auto-price"><span>from €2,400</span><span class="auto-mo">optional care</span></div></li>
-        <li><div><b>On-chain alerts</b><p>Wallet, holder and market alerts sent to your team or community</p></div><div class="auto-price"><span>from €1,400</span><span class="auto-mo">+ €190 a month</span></div></li>
+        <li><div><b>Telegram community management</b><p>Moderation, welcomes, announcements and answers to common questions</p></div><div class="auto-price"><span>from <span class="pz" data-eur="790">€790</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
+        <li><div><b>Telegram bots and mini apps</b><p>Custom bots, payments and mini apps inside Telegram</p></div><div class="auto-price"><span>from <span class="pz" data-eur="990">€990</span></span><span class="auto-mo">optional care</span></div></li>
+        <li><div><b>On-chain alerts</b><p>Wallet, holder and market alerts sent to your team or community</p></div><div class="auto-price"><span>from <span class="pz" data-eur="590">€590</span></span><span class="auto-mo">+ <span class="pz" data-eur="99">€99</span> a month</span></div></li>
       </ul></div>
       <div class="auto-group"><h3>Built to order</h3><ul>
-        <li><div><b>Internal dashboards and tools</b><p>One live view of your numbers, tasks and costs, like the one that runs m.labs</p></div><div class="auto-price"><span>from €3,900</span><span class="auto-mo">optional care</span></div></li>
-        <li><div><b>Your own AI assistant</b><p>A private assistant that knows your company documents and tools</p></div><div class="auto-price"><span>from €2,900</span><span class="auto-mo">+ €290 a month</span></div></li>
+        <li><div><b>Internal dashboards and tools</b><p>One live view of your numbers, tasks and costs, like the one that runs m.labs</p></div><div class="auto-price"><span>from <span class="pz" data-eur="1590">€1,590</span></span><span class="auto-mo">optional care</span></div></li>
+        <li><div><b>Your own AI assistant</b><p>A private assistant that knows your company documents and tools</p></div><div class="auto-price"><span>from <span class="pz" data-eur="1190">€1,190</span></span><span class="auto-mo">+ <span class="pz" data-eur="190">€190</span> a month</span></div></li>
       </ul></div>
     </div>
   </section>
@@ -142,34 +143,34 @@
     <div class="tiers">
       <article class="tier">
         <h3>Starter</h3>
-        <p class="tier-price"><small>from</small> €300 <small>a month</small></p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="300">€300</span> <small>a month</small></p>
         <p class="tier-what">Two platforms kept alive and growing, without you writing a word.</p>
         <ul><li>2 platforms</li><li>12 researched posts a month with graphics</li><li>Scheduling and posting</li><li>Monthly report</li></ul>
       </article>
       <article class="tier tier-main">
         <h3>Growth</h3>
-        <p class="tier-price"><small>from</small> €690 <small>a month</small></p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="690">€690</span> <small>a month</small></p>
         <p class="tier-what">More reach: more platforms, video and real conversations with your audience.</p>
         <ul><li>4 platforms</li><li>30 posts and 4 short videos a month</li><li>Replies to comments and messages</li><li>Weekly report</li></ul>
       </article>
       <article class="tier">
         <h3>Full takeover</h3>
-        <p class="tier-price"><small>from</small> €1,290 <small>a month</small></p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="1290">€1,290</span> <small>a month</small></p>
         <p class="tier-what">Your whole social presence run by us, every day.</p>
         <ul><li>Up to 8 platforms: X, Telegram, CoinMarketCap Community, Binance Square, Bluesky, YouTube, TikTok, Instagram</li><li>Daily posts and 12 short videos a month</li><li>Community replies every day</li><li>Campaign plan and monthly review</li></ul>
       </article>
       <article class="tier">
         <h3>X account cleanup</h3>
-        <p class="tier-price"><small>from</small> €29</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="29">€29</span></p>
         <p class="tier-what">Old posts, replies, reposts and likes removed safely and fast.</p>
         <ul><li>Up to 2,000 items: €29</li><li>Up to 10,000 items: €59</li><li>Full wipe up to 50,000 items: €99</li><li>About 6,000 deletions a day</li></ul>
       </article>
     </div>
     <div class="auto">
       <div class="auto-group"><h3>Single pieces</h3><ul>
-        <li><div><b>Researched post</b><p>Written from real research and data, in your brand voice, English or Lithuanian</p></div><div class="auto-price"><span>from €15</span><span class="auto-mo">per post</span></div></li>
-        <li><div><b>Short video without filming</b><p>9:16 video for TikTok, Reels and Shorts from your product, screens or photos, with captions and music</p></div><div class="auto-price"><span>from €40</span><span class="auto-mo">per video</span></div></li>
-        <li><div><b>AI images and visuals</b><p>Product shots, thumbnails, avatars, ads and illustrations</p></div><div class="auto-price"><span>from €20</span></div></li>
+        <li><div><b>Researched post</b><p>Written from real research and data, in your brand voice, English or Lithuanian</p></div><div class="auto-price"><span>from <span class="pz" data-eur="15">€15</span></span><span class="auto-mo">per post</span></div></li>
+        <li><div><b>Short video without filming</b><p>9:16 video for TikTok, Reels and Shorts from your product, screens or photos, with captions and music</p></div><div class="auto-price"><span>from <span class="pz" data-eur="40">€40</span></span><span class="auto-mo">per video</span></div></li>
+        <li><div><b>AI images and visuals</b><p>Product shots, thumbnails, avatars, ads and illustrations</p></div><div class="auto-price"><span>from <span class="pz" data-eur="20">€20</span></span></div></li>
       </ul></div>
     </div>
   </section>
@@ -181,39 +182,39 @@
     <div class="tiers">
       <article class="tier">
         <h3>Brand pack</h3>
-        <p class="tier-price"><small>from</small> €300</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="300">€300</span></p>
         <p class="tier-what">The essentials to look like one company everywhere.</p>
         <ul><li>Logo and wordmark</li><li>Colours and fonts</li><li>Social avatars and banners</li><li>Ready in about a week</li></ul>
       </article>
       <article class="tier tier-main">
         <h3>Brand pack full</h3>
-        <p class="tier-price"><small>from</small> €690</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="690">€690</span></p>
         <p class="tier-what">Everything a new product needs to launch with one clear look.</p>
         <ul><li>Everything in Brand pack</li><li>App icon and store graphics</li><li>Post and story templates</li><li>One-page brand guide</li></ul>
       </article>
       <article class="tier">
         <h3>Store listing pack</h3>
-        <p class="tier-price"><small>from</small> €150</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="150">€150</span></p>
         <p class="tier-what">A Google Play or App Store listing that ranks and converts.</p>
         <ul><li>Screenshots and feature graphic</li><li>Title, short and full description</li><li>Search phrase research</li><li>Up to 15 languages on request</li></ul>
       </article>
       <article class="tier">
         <h3>Sticker pack</h3>
-        <p class="tier-price"><small>from</small> €100</p>
+        <p class="tier-price"><small>from</small> <span class="pz" data-eur="100">€100</span></p>
         <p class="tier-what">Telegram sticker and emoji packs in your brand.</p>
-        <ul><li>Static pack from €100</li><li>Animated packs quoted per pack</li><li>Ready to publish on Telegram</li><li>Source files included</li></ul>
+        <ul><li>Static pack from <span class="pz" data-eur="100">€100</span></li><li>Animated packs quoted per pack</li><li>Ready to publish on Telegram</li><li>Source files included</li></ul>
       </article>
     </div>
     <div class="auto">
       <div class="auto-group"><h3>Fixed-price jobs</h3><ul>
-        <li><div><b>Google Play launch</b><p>Play Console setup, policy forms, data safety, content rating, 12-tester closed test and the production application. Done for 15+ apps of our own</p></div><div class="auto-price"><span>from €250</span></div></li>
-        <li><div><b>App store optimisation</b><p>Search phrases, titles, descriptions and screenshots that rank and convert</p></div><div class="auto-price"><span>from €150</span></div></li>
-        <li><div><b>Launch marketing</b><p>Product Hunt, Reddit, press pitches and directories for a new app or site</p></div><div class="auto-price"><span>from €300</span></div></li>
-        <li><div><b>App rebuild or rescue</b><p>Old, slow or broken app rebuilt clean: crash fixes, new Android targets, Play policy and billing updates</p></div><div class="auto-price"><span>from €800</span></div></li>
-        <li><div><b>Live wallpapers, widgets and launchers</b><p>Custom live wallpapers, home screen widgets and launchers, like Terra, Kithe, m. and m-</p></div><div class="auto-price"><span>from €600</span></div></li>
-        <li><div><b>Booking and order systems</b><p>Online booking, reminders and order forms for clinics, salons, workshops and shops</p></div><div class="auto-price"><span>from €600</span></div></li>
-        <li><div><b>Calculators and lead tools</b><p>Price calculators and quote tools that turn visitors into leads, like septikai.lt and pasistatyk.lt</p></div><div class="auto-price"><span>from €400</span></div></li>
-        <li><div><b>Web3 project launch kit</b><p>Site, Telegram bot, community setup, social plan and content for a token or NFT project, from years in the TON ecosystem</p></div><div class="auto-price"><span>from €1,000</span></div></li>
+        <li><div><b>Google Play launch</b><p>Play Console setup, policy forms, data safety, content rating, 12-tester closed test and the production application. Done for 15+ apps of our own</p></div><div class="auto-price"><span>from <span class="pz" data-eur="250">€250</span></span></div></li>
+        <li><div><b>App store optimisation</b><p>Search phrases, titles, descriptions and screenshots that rank and convert</p></div><div class="auto-price"><span>from <span class="pz" data-eur="150">€150</span></span></div></li>
+        <li><div><b>Launch marketing</b><p>Product Hunt, Reddit, press pitches and directories for a new app or site</p></div><div class="auto-price"><span>from <span class="pz" data-eur="300">€300</span></span></div></li>
+        <li><div><b>App rebuild or rescue</b><p>Old, slow or broken app rebuilt clean: crash fixes, new Android targets, Play policy and billing updates</p></div><div class="auto-price"><span>from <span class="pz" data-eur="800">€800</span></span></div></li>
+        <li><div><b>Live wallpapers, widgets and launchers</b><p>Custom live wallpapers, home screen widgets and launchers, like Terra, Kithe, m. and m-</p></div><div class="auto-price"><span>from <span class="pz" data-eur="600">€600</span></span></div></li>
+        <li><div><b>Booking and order systems</b><p>Online booking, reminders and order forms for clinics, salons, workshops and shops</p></div><div class="auto-price"><span>from <span class="pz" data-eur="600">€600</span></span></div></li>
+        <li><div><b>Calculators and lead tools</b><p>Price calculators and quote tools that turn visitors into leads, like septikai.lt and pasistatyk.lt</p></div><div class="auto-price"><span>from <span class="pz" data-eur="400">€400</span></span></div></li>
+        <li><div><b>Web3 project launch kit</b><p>Site, Telegram bot, community setup, social plan and content for a token or NFT project, from years in the TON ecosystem</p></div><div class="auto-price"><span>from <span class="pz" data-eur="1000">€1,000</span></span></div></li>
       </ul></div>
     </div>
   </section>
@@ -229,7 +230,7 @@
     </ol>
     <div class="build-cta">
       <div class="build-btns"><a class="build-btn" href="mailto:hello@mlabs.lt?subject=New%20project">Email hello@mlabs.lt</a><a class="build-btn ghost" href="https://t.me/marius" target="_blank" rel="noopener">Message on Telegram</a></div>
-      <p>Prices in euros, before VAT where it applies. AI model usage is billed at cost, with no markup. iPhone versions and larger systems are quoted per project.</p>
+      <p>Prices in euros, before VAT where it applies. AI model usage is billed at cost, with no markup. Prices follow how booked the studio is: lowest while the queue is short, higher as it fills. A quoted price is locked for 14 days. iPhone versions and larger systems are quoted per project.</p>
     </div>
   </section>
 </main>
@@ -244,6 +245,7 @@
   <a href="https://t.me/marius" target="_blank" rel="noopener">t.me/marius</a>
   <span>m.labs, Lithuania</span>
 </footer>
+<script src="pricing.js?v=1217"></script>
 <script src="../guard.js"></script>
 <script src="/gc.js" async></script>
 </body>
