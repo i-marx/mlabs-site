@@ -5,7 +5,7 @@
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 let ctx = null, master, verb, dry, pad = null, wind = null, muted = store.get("mlabs-sound") === "off", started = false;
 const PENTA = [0, 2, 4, 7, 9];
-const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+const hz = n => 432 * Math.pow(2, (n - 69) / 12); /* whole site tuned to A = 432 Hz */
 
 function impulse(sec, decay) {
   const len = ctx.sampleRate * sec, b = ctx.createBuffer(2, len, ctx.sampleRate);

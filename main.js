@@ -30,7 +30,7 @@ addEventListener("resize", () => { H = fit(rc); });
 
 // Beats: every ring that leaves the dot. pattern = gaps in seconds, looped. v = ring speed px/s.
 const TONARO = 318;
-let pattern = [2.1], pi = 0, speed = reduce ? 15 : 22, beats = [], loudUntil = 0, taps = [];
+let pattern = [1.618], /* idle pulse = golden ratio seconds */ pi = 0, speed = reduce ? 15 : 22, beats = [], loudUntil = 0, taps = [];
 let nextBeat = performance.now();
 (() => { // fill the screen with the resting rings at load
   const back = Math.hypot(innerWidth, document.documentElement.scrollHeight) / speed * 1000;
